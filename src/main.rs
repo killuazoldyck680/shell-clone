@@ -526,10 +526,7 @@ fn main() {
 
             let right_command = right_slice[0].as_str();
 
-            if left_command && right_command == "echo" || left_command && right_command == "type" {
-                
-            }
-
+            let mut left_is_builtin = false;
 
             if (left_command.contains('/') || left_command.contains('\\')) && std::path::Path::new(left_command).is_file() {
      left_exec = Some(left_command.to_string());
