@@ -530,9 +530,11 @@ fn main() {
 
             let mut right_is_builtin = false;
 
-            if left_is_builtin == "echo" || left_is_builtin == "type" {
+            if left_command == "echo" || left_command == "type" {
                 left_is_builtin = true;
-            } else if right_is_builtin == "echo" || right_is_builtin == "type" {
+            } 
+            
+             if right_command == "echo" || right_command == "type" {
                 right_is_builtin = true;
             }
 
