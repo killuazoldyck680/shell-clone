@@ -516,6 +516,8 @@ fn main() {
                 continue;
             }
 
+            
+
             let left_arg = &left_slice[1..];
 
             let right_arg = &right_slice[1..];
@@ -523,6 +525,11 @@ fn main() {
             let left_command = left_slice[0].as_str();
 
             let right_command = right_slice[0].as_str();
+
+            if left_command && right_command == "echo" || left_command && right_command == "type" {
+                
+            }
+
 
             if (left_command.contains('/') || left_command.contains('\\')) && std::path::Path::new(left_command).is_file() {
      left_exec = Some(left_command.to_string());
