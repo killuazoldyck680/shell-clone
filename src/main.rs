@@ -532,6 +532,8 @@ fn main() {
 
             if left_is_builtin == "echo" || left_is_builtin == "type" {
                 left_is_builtin = true;
+            } else if right_is_builtin == "echo" || right_is_builtin == "type" {
+                right_is_builtin = true;
             }
 
 
