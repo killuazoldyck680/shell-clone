@@ -620,7 +620,11 @@ fn main() {
             if left_is_builtin && !right_is_builtin {
                 match right_exec {
                   Some(right_path) => {
-                    
+                    if left_command == "echo" {
+                        format!("{left_arg} {" "}")
+                    }
+
+                    if 
                   }  
 
                   None => {
