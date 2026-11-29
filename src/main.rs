@@ -619,7 +619,14 @@ fn main() {
 
             if left_is_builtin && !right_is_builtin {
                 match right_exec {
+                  Some(right_path) => {
                     
+                  }  
+
+                  None => {
+                    println!("{right_command}: not found");
+                    continue;
+                  }
                 }
             }
 
