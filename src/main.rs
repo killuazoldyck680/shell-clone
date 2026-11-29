@@ -579,13 +579,7 @@ fn main() {
             }
 
             if !right_is_builtin {
-                
-            }
-            
-
-
-
-                 if (right_command.contains('/') || right_command.contains('\\')) && std::path::Path::new(right_command).is_file() {
+                if (right_command.contains('/') || right_command.contains('\\')) && std::path::Path::new(right_command).is_file() {
      right_exec = Some(right_command.to_string());
 }
                 if right_exec.is_none() {
@@ -621,6 +615,21 @@ fn main() {
                 }
 
                 }
+            }
+
+            if left_is_builtin && !right_is_builtin {
+                match right_exec {
+                    
+                }
+            }
+
+
+
+            
+
+
+
+                 
 
                 let mut left_child: Option<std::process::Child> = None;
 
