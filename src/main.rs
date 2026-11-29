@@ -624,7 +624,16 @@ fn main() {
                         format!("{left_arg} {" "}")
                     }
 
-                    if 
+                    if left_command == "type" {
+                        if left_arg == "echo" || left_arg == "type" {
+                            format!("{arg} is a shell builtin\n")
+                        } else {
+                            format!("{arg}: not found\n")
+                        }
+                    }
+
+
+ 
                   }  
 
                   None => {
