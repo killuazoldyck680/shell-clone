@@ -538,6 +538,10 @@ fn main() {
                 right_is_builtin = true;
             }
 
+            if !left_is_builtin {
+                
+            }
+
 
             if (left_command.contains('/') || left_command.contains('\\')) && std::path::Path::new(left_command).is_file() {
      left_exec = Some(left_command.to_string());
