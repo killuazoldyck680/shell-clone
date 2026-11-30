@@ -623,7 +623,7 @@ fn main() {
                     let mut output = String::new();
                     if left_command == "echo" {
                         output.push_str(left_arg.push_str("\n"));
-                    }
+                    }n
 
                     if left_command == "type" {
                         if left_arg == "echo" || left_arg == "type" {
