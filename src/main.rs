@@ -634,10 +634,12 @@ fn main() {
                             }
                         }
 
-                        Command::new(right_path).args(right_arg).stdin(Stdio::piped()).stdout(Stdio::inherit()).spawn();
+                        
                     }
 
-
+                   match Command::new(right_path).args(right_arg).stdin(Stdio::piped()).stdout(Stdio::inherit()).spawn() {
+                    
+                   }
  
                   }  
 
