@@ -622,7 +622,7 @@ fn main() {
                   Some(right_path) => {
                     let mut output = String::new();
                     if left_command == "echo" {
-                        output.push_str(left_arg.join(" "));
+                        output.push_str(&left_arg.join(" "));
 
                         output.push('\n');
                     }
@@ -630,11 +630,11 @@ fn main() {
                     if left_command == "type" {
                         for arg in left_arg {
                             if arg == "echo" || arg == "type" {
-
+                                output.push_str(&format!("{arg} is a shell builtin\n"));
                             }
                         }
 
-                        Command::new(right_path).args(right_arg).stdin(Stdio::piped()).spawn();
+                        Command::new(right_path).args(right_arg).stdin(Stdio::piped()).stdout(Stdio::inherit()).spawn();
                     }
 
 
