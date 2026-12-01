@@ -622,7 +622,9 @@ fn main() {
                   Some(right_path) => {
                     let mut output = String::new();
                     if left_command == "echo" {
-                        output.push_str(left_arg.push_str("\n"));
+                        output.push_str(left_arg.join(" "));
+
+                        output.push('\n');
                     }
 
                     if left_command == "type" {
