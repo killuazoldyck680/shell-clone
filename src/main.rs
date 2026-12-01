@@ -3,7 +3,7 @@ use std::env::args;
 use std::fmt::format;
 use std::io::{self, Write};
 use std::ops::ControlFlow::Break;
-use std::process::Command;
+use std::process::{Command, Stdio};
 
 use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 
@@ -629,8 +629,12 @@ fn main() {
 
                     if left_command == "type" {
                         for arg in left_arg {
-                            
+                            if arg == "echo" || arg == "type" {
+
+                            }
                         }
+
+                        Command::new(right_path).args(right_arg).stdin(Stdio::piped()).spawn();
                     }
 
 
