@@ -643,6 +643,14 @@ fn main() {
 
                                 let mut exists = file_path.exists();
 
+                                if !exists && cfg!(windows) {
+    let exe_path = format!("{dir}/{arg}.exe");
+    if std::path::Path::new(&exe_path).exists() {
+        full_path = exe_path;
+        exists = true;
+    }
+}
+
                                 if file_path.exists() {
                                     #[cfg(unix)]
                                     {
