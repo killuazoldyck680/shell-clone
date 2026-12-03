@@ -641,6 +641,8 @@ fn main() {
                                 let full_path = format!("{dir}/{arg}");
                                 let file_path = std::path::Path::new(&full_path);
 
+                                let mut exists = file_path.exists();
+
                                 if file_path.exists() {
                                     #[cfg(unix)]
                                     {
@@ -675,7 +677,7 @@ fn main() {
                           let _ =   stdin.write_all(output.as_bytes());
                        }
 
-                       right_child.wait();
+                       let _ = right_child.wait();
                        continue;
                         
                         
