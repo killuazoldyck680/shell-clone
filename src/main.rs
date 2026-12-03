@@ -632,21 +632,6 @@ fn main() {
                             if arg == "echo" || arg == "type" {
                                 output.push_str(&format!("{arg} is a shell builtin\n"));
                             } else {
-                                 if left_is_builtin && !right_is_builtin {
-                match right_exec {
-                  Some(right_path) => {
-                    let mut output = String::new();
-                    if left_command == "echo" {
-                        output.push_str(&left_arg.join(" "));
-
-                        output.push('\n');
-                    }
-
-                    if left_command == "type" {
-                        for arg in left_arg {
-                            if arg == "echo" || arg == "type" {
-                                output.push_str(&format!("{arg} is a shell builtin\n"));
-                            } else {
                                 let path = std::env::var("PATH").unwrap_or_default();
                             let delimiter = if cfg!(windows) { ';' } else { ':' };
                             let path_dir = path.split(delimiter);
@@ -678,14 +663,6 @@ fn main() {
                             if !found {
                                 println!("{arg}: not found");
                             }
-                        }
-                    }
-                }
-                            }
-                        }
-
-                        
-                    }
                             }
                         }
 
