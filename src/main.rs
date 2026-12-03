@@ -654,7 +654,7 @@ fn main() {
                                         }
                                     }
 
-                                    println!("{} is {}", arg, full_path);
+                                   output.push_str(&format!("{arg} is {full_path}\n"));
                                     found = true;
                                     break;
                                 }
