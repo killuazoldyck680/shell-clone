@@ -642,6 +642,8 @@ fn main() {
                        if let Some(mut stdin) =  right_child.stdin.take() {
                             stdin.write_all(output.as_bytes())
                        }
+
+                       right_child.wait();
                         
                         
                     }
