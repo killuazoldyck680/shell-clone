@@ -661,7 +661,7 @@ fn main() {
                             }
 
                             if !found {
-                                println!("{arg}: not found");
+                                output.push_str(&format!("{arg}: not found\n"));
                             }
                             }
                         }
