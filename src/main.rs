@@ -639,10 +639,11 @@ fn main() {
 
                    match Command::new(right_path).args(right_arg).stdin(Stdio::piped()).stdout(Stdio::inherit()).spawn() {
                     Ok(mut right_child) => {
-                       if let Some(mut stdin) =  right_child.stdin.take();
-                        if let Some(mut stdin) = std::io::Write::write_all(output.as_bytes(), stdin).wait()
-
-                        continue;
+                       if let Some(mut stdin) =  right_child.stdin.take() {
+                            stdin.write_all(output.as_bytes())
+                       }
+                        
+                        
                     }
                    }
  
