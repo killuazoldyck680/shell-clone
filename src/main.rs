@@ -716,6 +716,30 @@ fn main() {
                     }
                 }
 
+                if left_command == "type" {
+                        for arg in left_arg {
+                            if arg == "echo" || arg == "type" {
+                                output.push_str(&format!("{arg} is a shell builtin\n"));
+                            } else {
+                                let path = std::env::var("PATH").unwrap_or_default();
+                            let delimiter = if cfg!(windows) { ';' } else { ':' };
+                            let path_dir = path.split(delimiter);
+                            let mut found = false;
+
+                            for dir in path_dir {
+                                let mut full_path = format!("{dir}/{arg}");
+                                let file_path = std::path::Path::new(&full_path);
+
+                                let mut exists = file_path.exists();
+
+                                if !exists && cfg!(windows) {
+    let exe_path = format!("{dir}/{arg}.exe");
+    if std::path::Path::new(&exe_path).exists() {
+        full_path = exe_path;
+        exists = true;
+    }
+}
+
                 None => {
                     println!("{right_command}: not found");
                     continue;
