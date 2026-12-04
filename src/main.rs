@@ -706,35 +706,94 @@ fn main() {
             }
 
             if !left_is_builtin && right_is_builtin {
-               
-                match left_exec {
-                  Some(right_path) => {
-                    
-                   match Command::new(right_path).args(right_arg).stdin(Stdio::piped()).stdout(Stdio::inherit()).spawn() {
-                    Ok(mut right_child) => {
-                       if let Some(mut stdin) =  right_child.stdin.take() {
-                          let _ =   stdin.write_all(output.as_bytes());
-                       }
-
-                       let _ = right_child.wait();
-                       continue;
-                        
-                        
+    match left_exec {
+        Some(left_path) => {
+            match Command::new(left_path)
+                .args(left_arg)
+                .stdout(std::process::Stdio::piped())
+                .spawn()
+            {
+                Ok(mut left_child) => {
+                    let mut lines = Vec::new();
+                    if let Some(stdout) = left_child.stdout.take() {
+                        use std::io::BufRead;
+                        let reader = std::io::BufReader::new(stdout);
+                        for line in reader.lines().map_while(Result::ok) {
+                            lines.push(line);
+                        }
                     }
 
-                    Err(_) => {
-                        continue;
+                    if right_command == "echo" {
+                        if !right_arg.is_empty() {
+                            println!("{}", right_arg.join(" "));
+                        } else {
+                            for line in &lines {
+                                println!("{line}");
+                            }
+                        }
                     }
-                   }
- 
-                  }  
 
-                  None => {
-                    println!("{left_command}: not found");
+                    if right_command == "type" {
+                        for arg in right_arg {
+                            if arg == "echo" || arg == "type" {
+                                println!("{arg} is a shell builtin");
+                            } else {
+                                let path = std::env::var("PATH").unwrap_or_default();
+                                let delimiter = if cfg!(windows) { ';' } else { ':' };
+                                let mut found_path: Option<String> = None;
+
+                                for dir in path.split(delimiter) {
+                                    let mut full_path = format!("{dir}/{arg}");
+                                    let mut exists = std::path::Path::new(&full_path).exists();
+
+                                    if !exists && cfg!(windows) {
+                                        let exe_path = format!("{dir}/{arg}.exe");
+                                        if std::path::Path::new(&exe_path).exists() {
+                                            full_path = exe_path;
+                                            exists = true;
+                                        }
+                                    }
+
+                                    if exists {
+                                        #[cfg(unix)]
+                                        {
+                                            use std::os::unix::fs::PermissionsExt;
+                                            if let Ok(metadata) = std::fs::metadata(&full_path) {
+                                                if metadata.permissions().mode() & 0o111 == 0 {
+                                                    continue;
+                                                }
+                                            } else {
+                                                continue;
+                                            }
+                                        }
+
+                                        found_path = Some(full_path);
+                                        break;
+                                    }
+                                }
+
+                                match found_path {
+                                    Some(resolved) => println!("{arg} is {resolved}"),
+                                    None => println!("{arg}: not found"),
+                                }
+                            }
+                        }
+                    }
+
+                    let _ = left_child.wait();
                     continue;
-                  }
+                }
+                Err(_) => {
+                    continue;
                 }
             }
+        }
+        None => {
+            println!("{left_command}: not found");
+            continue;
+        }
+    }
+}
 
             
 
