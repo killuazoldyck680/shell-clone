@@ -638,7 +638,7 @@ fn main() {
                             let mut found = false;
 
                             for dir in path_dir {
-                                let full_path = format!("{dir}/{arg}");
+                                let mut full_path = format!("{dir}/{arg}");
                                 let file_path = std::path::Path::new(&full_path);
 
                                 let mut exists = file_path.exists();
@@ -651,23 +651,23 @@ fn main() {
     }
 }
 
-                                if file_path.exists() {
-                                    #[cfg(unix)]
-                                    {
-                                        use std::os::unix::fs::PermissionsExt;
-                                        if let Ok(metadata) = std::fs::metadata(file_path) {
-                                            if metadata.permissions().mode() & 0o111 == 0 {
-                                                continue;
-                                            }
-                                        } else {
-                                            continue;
-                                        }
-                                    }
+                                if exists {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        if let Ok(metadata) = std::fs::metadata(&full_path) {
+            if metadata.permissions().mode() & 0o111 == 0 {
+                continue;
+            }
+        } else {
+            continue;
+        }
+    }
 
-                                   output.push_str(&format!("{arg} is {full_path}\n"));
-                                    found = true;
-                                    break;
-                                }
+    output.push_str(&format!("{arg} is {full_path}\n"));
+    found = true;
+    break;
+}
                             }
 
                             if !found {
@@ -705,7 +705,9 @@ fn main() {
                 }
             }
 
-
+            if !left_is_builtin && right_is_builtin {
+                
+            }
 
             
 
