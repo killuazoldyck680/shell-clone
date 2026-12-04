@@ -706,7 +706,21 @@ fn main() {
             }
 
             if !left_is_builtin && right_is_builtin {
-                
+                match right_exec {
+                  Some(right_path) => {
+                    let mut output = String::new();
+                    if left_command == "echo" {
+                        output.push_str(&left_arg.join(" "));
+
+                        output.push('\n');
+                    }
+                }
+
+                None => {
+                    println!("{right_command}: not found");
+                    continue;
+                  }
+
             }
 
             
