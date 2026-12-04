@@ -788,7 +788,7 @@ fn main() {
                   }  
 
                   None => {
-                    println!("{right_command}: not found");
+                    println!("{left_command}: not found");
                     continue;
                   }
                 }
