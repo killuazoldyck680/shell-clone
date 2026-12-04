@@ -709,65 +709,7 @@ fn main() {
                
                 match left_exec {
                   Some(right_path) => {
-                    let mut output = String::new();
-                    if left_command == "echo" {
-                        output.push_str(&left_arg.join(" "));
-
-                        output.push('\n');
-                    }
-
-                    if left_command == "type" {
-                        for arg in left_arg {
-                            if arg == "echo" || arg == "type" {
-                                output.push_str(&format!("{arg} is a shell builtin\n"));
-                            } else {
-                                let path = std::env::var("PATH").unwrap_or_default();
-                            let delimiter = if cfg!(windows) { ';' } else { ':' };
-                            let path_dir = path.split(delimiter);
-                            let mut found = false;
-
-                            for dir in path_dir {
-                                let mut full_path = format!("{dir}/{arg}");
-                                let file_path = std::path::Path::new(&full_path);
-
-                                let mut exists = file_path.exists();
-
-                                if !exists && cfg!(windows) {
-    let exe_path = format!("{dir}/{arg}.exe");
-    if std::path::Path::new(&exe_path).exists() {
-        full_path = exe_path;
-        exists = true;
-    }
-}
-
-                                if exists {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        if let Ok(metadata) = std::fs::metadata(&full_path) {
-            if metadata.permissions().mode() & 0o111 == 0 {
-                continue;
-            }
-        } else {
-            continue;
-        }
-    }
-
-    output.push_str(&format!("{arg} is {full_path}\n"));
-    found = true;
-    break;
-}
-                            }
-
-                            if !found {
-                                output.push_str(&format!("{arg}: not found\n"));
-                            }
-                            }
-                        }
-
-                        
-                    }
-
+                    
                    match Command::new(right_path).args(right_arg).stdin(Stdio::piped()).stdout(Stdio::inherit()).spawn() {
                     Ok(mut right_child) => {
                        if let Some(mut stdin) =  right_child.stdin.take() {
