@@ -928,6 +928,25 @@ if left_is_builtin && right_is_builtin {
             continue;
         }
     };
+
+    let mut left_child: Option<std::process::Child> = None;
+    let mut pipe_stdin: Option<std::process::Stdio> = None;
+
+    match Command::new(left_path)
+        .args(left_arg)
+        .stdout(std::process::Stdio::piped())
+        .spawn()
+    {
+        Ok(mut spawned_left) => {
+            if let Some(stdout) = spawned_left.stdout.take() {
+                pipe_stdin = Some(std::process::Stdio::from(stdout));
+            }
+            left_child = Some(spawned_left);
+        }
+        Err(_) => {
+            continue;
+        }
+    }
     }
 
             
