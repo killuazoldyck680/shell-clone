@@ -824,6 +824,24 @@ if left_is_builtin && right_is_builtin {
                             exists = true;
                         }
                     }
+
+                    if exists {
+                        #[cfg(unix)]
+                        {
+                            use std::os::unix::fs::PermissionsExt;
+                            if let Ok(metadata) = std::fs::metadata(&full_path) {
+                                if metadata.permissions().mode() & 0o111 == 0 {
+                                    continue;
+                                }
+                            } else {
+                                continue;
+                            }
+                        }
+
+                        found_path = Some(full_path);
+                        break;
+                    }
+                }
 }
 
             
