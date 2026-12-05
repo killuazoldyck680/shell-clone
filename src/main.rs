@@ -900,7 +900,21 @@ if left_is_builtin && right_is_builtin {
                         break;
                     }
                 }
+
+                match found_path {
+                    Some(resolved) => println!("{arg} is {resolved}"),
+                    None => println!("{arg}: not found"),
+                }
+            }
+        }
+    }
+    continue;
 }
+
+
+    if !left_is_builtin && !right_is_builtin {
+        
+    }
 
             
 
