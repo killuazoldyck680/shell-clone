@@ -803,6 +803,27 @@ if left_is_builtin && right_is_builtin {
         output.push_str(&left_arg.join(" "));
         output.push('\n');
     }
+
+    if left_command == "type" {
+        for arg in left_arg {
+            if arg == "echo" || arg == "type" {
+                output.push_str(&format!("{arg} is a shell builtin\n"));
+            } else {
+                let path = std::env::var("PATH").unwrap_or_default();
+                let delimiter = if cfg!(windows) { ';' } else { ':' };
+                let mut found_path: Option<String> = None;
+
+                for dir in path.split(delimiter) {
+                    let mut full_path = format!("{dir}/{arg}");
+                    let mut exists = std::path::Path::new(&full_path).exists();
+
+                    if !exists && cfg!(windows) {
+                        let exe_path = format!("{dir}/{arg}.exe");
+                        if std::path::Path::new(&exe_path).exists() {
+                            full_path = exe_path;
+                            exists = true;
+                        }
+                    }
 }
 
             
