@@ -798,6 +798,11 @@ fn main() {
 
 if left_is_builtin && right_is_builtin {
     let mut output = String::new();
+
+    if left_command == "echo" {
+        output.push_str(&left_arg.join(" "));
+        output.push('\n');
+    }
 }
 
             
