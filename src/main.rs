@@ -797,7 +797,7 @@ fn main() {
 
 
 if left_is_builtin && right_is_builtin {
-    
+    let mut output = String::new();
 }
 
             
