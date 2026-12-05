@@ -920,6 +920,14 @@ if left_is_builtin && right_is_builtin {
             continue;
         }
     };
+
+    let right_path = match right_exec {
+        Some(path) => path,
+        None => {
+            println!("{right_command}: not found");
+            continue;
+        }
+    };
     }
 
             
