@@ -842,6 +842,15 @@ if left_is_builtin && right_is_builtin {
                         break;
                     }
                 }
+
+
+                match found_path {
+                    Some(resolved) => output.push_str(&format!("{arg} is {resolved}\n")),
+                    None => output.push_str(&format!("{arg}: not found\n")),
+                }
+            }
+        }
+    }
 }
 
             
