@@ -851,6 +851,16 @@ if left_is_builtin && right_is_builtin {
             }
         }
     }
+
+    if right_command == "echo" {
+        if !right_arg.is_empty() {
+            println!("{}", right_arg.join(" "));
+        } else {
+            for line in output.lines() {
+                println!("{line}");
+            }
+        }
+    }
 }
 
             
