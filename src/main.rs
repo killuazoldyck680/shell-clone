@@ -861,6 +861,45 @@ if left_is_builtin && right_is_builtin {
             }
         }
     }
+
+    if right_command == "type" {
+        for arg in right_arg {
+            if arg == "echo" || arg == "type" {
+                println!("{arg} is a shell builtin");
+            } else {
+                let path = std::env::var("PATH").unwrap_or_default();
+                let delimiter = if cfg!(windows) { ';' } else { ':' };
+                let mut found_path: Option<String> = None;
+
+                for dir in path.split(delimiter) {
+                    let mut full_path = format!("{dir}/{arg}");
+                    let mut exists = std::path::Path::new(&full_path).exists();
+
+                    if !exists && cfg!(windows) {
+                        let exe_path = format!("{dir}/{arg}.exe");
+                        if std::path::Path::new(&exe_path).exists() {
+                            full_path = exe_path;
+                            exists = true;
+                        }
+                    }
+
+                    if exists {
+                        #[cfg(unix)]
+                        {
+                            use std::os::unix::fs::PermissionsExt;
+                            if let Ok(metadata) = std::fs::metadata(&full_path) {
+                                if metadata.permissions().mode() & 0o111 == 0 {
+                                    continue;
+                                }
+                            } else {
+                                continue;
+                            }
+                        }
+
+                        found_path = Some(full_path);
+                        break;
+                    }
+                }
 }
 
             
