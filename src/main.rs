@@ -947,6 +947,31 @@ if left_is_builtin && right_is_builtin {
             continue;
         }
     }
+
+    let mut new_right_command = Command::new(right_path);
+    new_right_command
+        .args(right_arg)
+        .stdout(std::process::Stdio::inherit());
+
+    if let Some(stdin_pipe) = pipe_stdin.take() {
+        new_right_command.stdin(stdin_pipe);
+    }
+
+    match new_right_command.spawn() {
+        Ok(mut right_child) => {
+            let _ = right_child.wait();
+            if let Some(mut left) = left_child {
+                let _ = left.wait();
+            }
+            continue;
+        }
+        Err(_) => {
+            if let Some(mut left) = left_child {
+                let _ = left.wait();
+            }
+            continue;
+        }
+    }
     }
 
             
