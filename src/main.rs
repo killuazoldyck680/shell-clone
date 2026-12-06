@@ -502,6 +502,8 @@ fn main() {
             let path = std::env::var("PATH").unwrap_or_default();
                 let delimiter = if cfg!(windows) { ';' } else { ':' };
 
+                let mut stages = Vec::new();
+
                 let mut left_exec = None;
 
                 let mut right_exec = None;
