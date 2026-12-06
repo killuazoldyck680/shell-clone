@@ -513,7 +513,9 @@ fn main() {
                 let mut start = 0;
 
                 for (idx, stage) in stages.iter().enumerate() {
-
+                    for (i, token) in args.iter().enumerate() {
+                        
+                    }
                 }
 
                 let mut left_exec = None;
