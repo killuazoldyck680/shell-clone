@@ -504,8 +504,10 @@ fn main() {
 
                 let mut stages = Vec::new();
 
+                let mut start = 0;
+
                 for stage in stages {
-                    
+
                 }
 
                 let mut left_exec = None;
