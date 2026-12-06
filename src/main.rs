@@ -504,15 +504,15 @@ fn main() {
 
                 let mut stages = Vec::new();
 
-               let  prev_stdin: Option<std::process::Stdio> = None;
+               let  mut prev_stdin: Option<std::process::Stdio> = None;
 
-               let prev_pipe_data: Option<String> = None;
+               let mut  prev_pipe_data: Option<String> = None;
 
-               let children: Vec<std::process::Child> = Vec::new();
+               let mut children: Vec<std::process::Child> = Vec::new();
 
                 let mut start = 0;
 
-                for stage in stages {
+                for (idx, stage) in stages.iter().enumerate() {
 
                 }
 
