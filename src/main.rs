@@ -514,7 +514,10 @@ fn main() {
 
                 for (idx, stage) in stages.iter().enumerate() {
                     for (i, token) in args.iter().enumerate() {
-                        
+                        if token == "|" {
+                            stages.push(&args[start..i]);
+                            start = i + 1;
+                        }
                     }
                 }
 
