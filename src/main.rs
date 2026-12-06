@@ -506,6 +506,8 @@ fn main() {
 
                let  prev_stdin: Option<std::process::Stdio> = None;
 
+               let prev_pipe_data: Option<String> = None;
+
                 let mut start = 0;
 
                 for stage in stages {
