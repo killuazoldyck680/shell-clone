@@ -498,7 +498,7 @@ fn main() {
 
       if args.is_empty() { continue; }  
 
-        if let Some(pipe_idx) = args.iter().position(|s| s == "|") {
+        if  args.iter().any(|s| s == "|") {
             let path = std::env::var("PATH").unwrap_or_default();
                 let delimiter = if cfg!(windows) { ';' } else { ':' };
 
