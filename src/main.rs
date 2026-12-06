@@ -504,6 +504,8 @@ fn main() {
 
                 let mut stages = Vec::new();
 
+               let  prev_stdin: Option<std::process::Stdio> = None;
+
                 let mut start = 0;
 
                 for stage in stages {
