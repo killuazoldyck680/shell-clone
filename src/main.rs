@@ -508,6 +508,8 @@ fn main() {
 
                let prev_pipe_data: Option<String> = None;
 
+               let children: Vec<std::process::Child> = Vec::new();
+
                 let mut start = 0;
 
                 for stage in stages {
