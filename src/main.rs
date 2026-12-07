@@ -537,6 +537,19 @@ fn main() {
                    let cmd_args = &stage[1..];
 
                    let is_builtin = cmd_name == "echo" || cmd_name == "type" || cmd_name == "exit";
+
+                    if !is_builtin {
+                        if cmd_name.contains('/') || cmd_name.contains('\\') {
+                    exec_path = Some(cmd_name.to_string())
+                   } else {
+                       for path in path.split(delimiter) {
+                        if {dir}/{cmd_name}.exists() {
+
+                        }
+                       }
+                   }
+                    }
+                   
                 }
                     
 
