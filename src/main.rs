@@ -512,21 +512,23 @@ fn main() {
 
                 let mut start = 0;
 
-                if stages.is_empty() {
-                    println!("Error");
-                    continue;
-                }
-
-                for (idx, stage) in stages.iter().enumerate() {}
-                    for (i, token) in args.iter().enumerate() {
+                for (i, token) in args.iter().enumerate() {
                         if token == "|" {
                             stages.push(&args[start..i]);
                             start = i + 1;
                         }
                     }
 
-                    stages.push(start..);
+                    stages.push(&args[start..]);
                 
+
+                if stages.is_empty() {
+                    println!("Error");
+                    continue;
+                }
+
+                for (idx, stage) in stages.iter().enumerate() {}
+                    
 
                 let mut left_exec = None;
 
