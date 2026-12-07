@@ -512,14 +512,16 @@ fn main() {
 
                 let mut start = 0;
 
-                for (idx, stage) in stages.iter().enumerate() {
+                for (idx, stage) in stages.iter().enumerate() {}
                     for (i, token) in args.iter().enumerate() {
                         if token == "|" {
                             stages.push(&args[start..i]);
                             start = i + 1;
                         }
                     }
-                }
+
+                    stages.push(start..);
+                
 
                 let mut left_exec = None;
 
