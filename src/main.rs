@@ -530,7 +530,9 @@ fn main() {
                 for (idx, stage) in stages.iter().enumerate() {
                    let total_stages = stages.len();
 
-                   let cmd_name = stage[0].as_str; 
+                   let cmd_name = stage[0].as_str(); 
+
+                   let cmd_args = &stage[1..];
                 }
                     
 
