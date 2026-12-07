@@ -527,7 +527,9 @@ fn main() {
                     continue;
                 }
 
-                for (idx, stage) in stages.iter().enumerate() {}
+                for (idx, stage) in stages.iter().enumerate() {
+                   let total_stages = stages.len(); 
+                }
                     
 
                 let mut left_exec = None;
