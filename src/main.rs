@@ -522,7 +522,7 @@ fn main() {
                     stages.push(&args[start..]);
                 
 
-                if stages.is_empty() {
+                if stages.is_empty() || stages.iter().any(|s| s.is_empty()) {
                     println!("Error");
                     continue;
                 }
