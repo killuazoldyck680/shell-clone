@@ -535,6 +535,8 @@ fn main() {
                    let cmd_name = stage[0].as_str(); 
 
                    let cmd_args = &stage[1..];
+
+                   let is_builtin = cmd_name == "echo" || cmd_name == "type" || cmd_name == "exit";
                 }
                     
 
