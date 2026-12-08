@@ -3,6 +3,7 @@ use std::env::args;
 use std::fmt::format;
 use std::io::{self, Write};
 use std::ops::ControlFlow::Break;
+use std::path::Path;
 use std::process::{Command, Stdio};
 
 use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
@@ -541,16 +542,9 @@ fn main() {
                    let mut exec_path: Option<String> = None;
 
                     if !is_builtin {
-                        if cmd_name.contains('/') || cmd_name.contains('\\') {
-
-                    exec_path = Some(cmd_name.to_string())
-                   } else {
-                       for path in path.split(delimiter) {
-                        if {dir}/{cmd_name}.exists() {
-
+                        if Path::new(&full_path).exists() {
+                            
                         }
-                       }
-                   }
                     }
                    
                 }
