@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::env::args;
 use std::fmt::format;
-use std::io::{self, Write};
+use std::io::{self, BufRead, BufReader, Write};
 use std::ops::ControlFlow::Break;
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -546,10 +546,10 @@ fn main() {
                    }
 
 
-                    if !is_builtin {
+                    if is_builtin {
                         if prev_pipe_data == Some(incoming_str) {
                         
-                        
+                            BufRead::lines(BufReader::new())
                         }
 
                     }
