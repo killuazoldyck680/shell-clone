@@ -545,6 +545,14 @@ fn main() {
                     std::path::Path::new(path)
                    }
 
+                   if !is_builtin {
+                    if !exec_path {
+                        println!("{cmd_name}: not found")
+                    }
+
+                    
+                   }
+
 
                     if is_builtin {
                         if prev_pipe_data == Some(incoming_str) {
