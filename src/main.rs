@@ -581,7 +581,11 @@ fn main() {
                     }
 
                     match exec_path {
-                        
+                        Some(cmd_path) => {}
+
+                        None => {
+                            println!("{cmd_name}: not found");
+                        }
                     }
                    }
 
