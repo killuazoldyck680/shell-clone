@@ -541,10 +541,13 @@ fn main() {
 
                    let mut exec_path: Option<String> = None;
 
+                   if cmd_name.contains("/") || cmd_name.contains("\") {
+                    
+                   }
+
+
                     if !is_builtin {
-                        if Path::new(&full_path).exists() {
-                            
-                        }
+                        
                     }
                    
                 }
