@@ -544,17 +544,49 @@ fn main() {
                    
                    if !is_builtin {
                     if cmd_name.contains('/') || cmd_name.contains('\\') && std::path::Path::new(cmd_name).is_file() {
-                        exec_path = 
+                        exec_path = Some(cmd_name.to_string())
+                    }
+
+                    if exec_path.is_none() {
+                        for dir in path.split(delimiter) {
+                    let mut full_path = format!("{dir}/{left_command}");
+                    let file_path = std::path::Path::new(&full_path);
+                    let mut exists = file_path.exists();
+
+                    
+                    if !exists && cfg!(windows) {
+                        let exe_path = format!("{dir}/{left_command}.exe");
+                        if std::path::Path::new(&exe_path).exists() {
+                            full_path = exe_path;
+                            exists = true;
+                        }
+                    }
+
+                    if exists {
+                        #[cfg(unix)]
+                        {
+                            use std::os::unix::fs::PermissionsExt;
+                            if let Ok(metadata) = std::fs::metadata(&full_path) {
+                                if metadata.permissions().mode() & 0o111 == 0 {
+                                    continue;
+                                }
+                            } else {
+                                continue;
+                            }
+                        }
+                        left_exec = Some(full_path);
+                        break;
+                    }
+                }
+                    }
+
+                    match exec_path {
+                        
                     }
                    }
 
 
-                    if !exec_path {
-                        println!("{cmd_name}: not found")
-
-                        Command::new(exec_path).arg(cmd_args)
-                    }
-
+                    
 
                    }
 
