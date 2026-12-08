@@ -538,8 +538,11 @@ fn main() {
 
                    let is_builtin = cmd_name == "echo" || cmd_name == "type" || cmd_name == "exit";
 
+                   let mut exec_path: Option<String> = None;
+
                     if !is_builtin {
                         if cmd_name.contains('/') || cmd_name.contains('\\') {
+
                     exec_path = Some(cmd_name.to_string())
                    } else {
                        for path in path.split(delimiter) {
@@ -631,6 +634,8 @@ fn main() {
 
             if !right_is_builtin {
                 if (right_command.contains('/') || right_command.contains('\\')) && std::path::Path::new(right_command).is_file() {
+
+
      right_exec = Some(right_command.to_string());
 }
                 if right_exec.is_none() {
