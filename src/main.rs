@@ -541,16 +541,21 @@ fn main() {
 
                    let mut exec_path: Option<String> = None;
 
-                   if cmd_name.contains("/")  {
-                    std::path::Path::new(path)
+                   
+                   if !is_builtin {
+                    if cmd_name.contains('/') || cmd_name.contains('\\') && std::path::Path::new(cmd_name).is_file() {
+                        exec_path = 
+                    }
                    }
 
-                   if !is_builtin {
+
                     if !exec_path {
                         println!("{cmd_name}: not found")
+
+                        Command::new(exec_path).arg(cmd_args)
                     }
 
-                    
+
                    }
 
 
