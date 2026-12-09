@@ -588,7 +588,7 @@ fn main() {
                                 let Some(stdin_pipe) = prev_stdin.take().stdin(stdin_pipe);
 
                                 if !is_last {
-                                    
+                                   stdin_pipe.stdout(std::process::Stdio::piped())
                                 }
 
                                 
