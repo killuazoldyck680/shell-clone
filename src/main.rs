@@ -615,6 +615,8 @@ fn main() {
                    if is_builtin {
                     if let Some(ref text) = prev_pipe_data.take() {
                         text.lines()
+                    } else if let Some(stdin_pipe) = prev_stdin.take() {
+                        std::io::BufReader::new(std::io::ChildStdout)
                     }
                    }
 
