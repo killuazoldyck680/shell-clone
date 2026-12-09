@@ -549,13 +549,13 @@ fn main() {
 
                     if exec_path.is_none() {
                         for dir in path.split(delimiter) {
-                    let mut full_path = format!("{dir}/{left_command}");
+                    let mut full_path = format!("{dir}/{cmd_name}");
                     let file_path = std::path::Path::new(&full_path);
                     let mut exists = file_path.exists();
 
                     
                     if !exists && cfg!(windows) {
-                        let exe_path = format!("{dir}/{left_command}.exe");
+                        let exe_path = format!("{dir}/{cmd_name}.exe");
                         if std::path::Path::new(&exe_path).exists() {
                             full_path = exe_path;
                             exists = true;
@@ -574,7 +574,7 @@ fn main() {
                                 continue;
                             }
                         }
-                        left_exec = Some(full_path);
+                        exec_path = Some(full_path);
                         break;
                     }
                 }
