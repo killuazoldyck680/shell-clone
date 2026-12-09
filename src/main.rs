@@ -581,7 +581,21 @@ fn main() {
                     }
 
                     match exec_path {
-                        Some(cmd_path) => {}
+                        Some(cmd_path) => {
+                            if prev_pipe_data == Some(ref text) {
+                                text.stdin(std::process::Stdio::piped()).stdin.take()
+                            } else {
+                                let Some(stdin_pipe) = prev_stdin.take().stdin(stdin_pipe);
+
+                                if !is_last {
+                                    
+                                }
+
+                                
+                            }
+
+                            
+                        }
 
                         None => {
                             println!("{cmd_name}: not found");
