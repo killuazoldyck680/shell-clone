@@ -593,7 +593,9 @@ fn main() {
                                 Command.stdin(stdin_pipe);
 
                                 if !is_last {
-                                   stdin_pipe.stdout(std::process::Stdio::piped())
+                                   Command.stdout(std::process::Stdio::piped())
+                                } else if is_last {
+                                    Command.stdout(std::process::Stdio::inherit())
                                 }
 
                                 
@@ -604,6 +606,8 @@ fn main() {
 
                         None => {
                             println!("{cmd_name}: not found");
+
+                            continue;
                         }
                     }
                    }
