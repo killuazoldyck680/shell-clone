@@ -582,7 +582,7 @@ fn main() {
 
                     match exec_path {
                         Some(cmd_path) => {
-                            std::process::Command::new(cmd_path).args(cmd_args);
+                         let mut cmd =    std::process::Command::new(cmd_path).args(cmd_args);
 
                             if prev_pipe_data == Some(ref text) {
                                 if let Some(ref_text) = prev_pipe_data.take() {
