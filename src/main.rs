@@ -543,7 +543,7 @@ fn main() {
 
                    
                    if !is_builtin {
-                    if cmd_name.contains('/') || cmd_name.contains('\\') && std::path::Path::new(cmd_name).is_file() {
+                    if (cmd_name.contains('/') || cmd_name.contains('\\')) && std::path::Path::new(cmd_name).is_file() {
                         exec_path = Some(cmd_name.to_string())
                     }
 
@@ -582,6 +582,8 @@ fn main() {
 
                     match exec_path {
                         Some(cmd_path) => {
+                            std::process::Command::new(cmd_path).args(cmd_args);
+
                             if prev_pipe_data == Some(ref text) {
                                 text.stdin(std::process::Stdio::piped()).stdin.take()
                             } else {
