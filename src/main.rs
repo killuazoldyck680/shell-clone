@@ -585,8 +585,9 @@ fn main() {
                             std::process::Command::new(cmd_path).args(cmd_args);
 
                             if prev_pipe_data == Some(ref text) {
-                                text.stdin(std::process::Stdio::piped()).stdin.take()
-                            } else {
+                                if let Some(ref_text) = prev_pipe_data.take() {
+                                    Command.stdin(std::process::Stdio::piped())
+                                }                            } else {
                                 let Some(stdin_pipe) = prev_stdin.take().stdin(stdin_pipe);
 
                                 if !is_last {
