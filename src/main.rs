@@ -587,8 +587,10 @@ fn main() {
                             if prev_pipe_data == Some(ref text) {
                                 if let Some(ref_text) = prev_pipe_data.take() {
                                     Command.stdin(std::process::Stdio::piped())
-                                }                            } else {
-                                let Some(stdin_pipe) = prev_stdin.take().stdin(stdin_pipe);
+                                }                            } else if {
+                                let Some(stdin_pipe) = prev_stdin.take();
+                                
+                                Command.stdin(stdin_pipe);
 
                                 if !is_last {
                                    stdin_pipe.stdout(std::process::Stdio::piped())
