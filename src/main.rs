@@ -612,6 +612,11 @@ fn main() {
                     }
                    }
 
+                   if is_builtin {
+                    if let Some(ref text) = prev_pipe_data.take() {
+                        text.lines()
+                    }
+                   }
 
                     
 
