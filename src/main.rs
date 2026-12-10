@@ -605,13 +605,15 @@ fn main() {
                                 match cmd.spawn() {
                                     Ok(mut child) => {
                                         if let Some(text) = piped_text {
-                                            child.stdin.take();
-
-                                            let _ = std::io::Write::write_all(child.stdin.take());
-
+                                            if let Some(mut stdin) = child.stdin.take() {
+                                                let _ = std::io::Write::write_all(&mut stdin);
+                                            }
+                                            
 
                                         }
                                     }
+
+                                    
                                 }
 
                             
@@ -625,14 +627,7 @@ fn main() {
                     }
                    }
 
-                   if is_builtin {
-                    if let Some(ref text) = prev_pipe_data.take() {
-                        text.lines()
-                    } else if let Some(stdin_pipe) = prev_stdin.take() {
-                        std::io::BufReader::new(std::io::ChildStdout)
-                    }
-                   }
-
+                   
 
                    if is_builtin {
                         let Some(stdin_pipe) = prev_stdin.take() {
