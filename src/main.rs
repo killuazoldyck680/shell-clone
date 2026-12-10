@@ -643,6 +643,12 @@ fn main() {
                            std::io::BufReader::new(stdin_pipe) 
 
                            let out = format!("{echo}{type}");
+
+                           if !is_last {
+                            prev_pipe_data = Some(out);
+                           } else if is_last {
+                               print!("{out}")
+                           }
                         }
 
                     }
