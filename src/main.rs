@@ -588,7 +588,7 @@ fn main() {
 
                             if let Some(text) = prev_pipe_data.take() {
                                piped_text = Some(text);
-                              cmd.stdin(std::process::Stdio::piped())      
+                              cmd.stdin(std::process::Stdio::piped());   
                                      } else if let Some(stdin_pipe) = prev_stdin.take() {                              
                                 cmd.stdin(stdin_pipe);
 
@@ -597,9 +597,9 @@ fn main() {
                             }
 
                             if !is_last {
-                                   Command.stdout(std::process::Stdio::piped())
+                                   cmd.stdout(std::process::Stdio::piped());
                                 } else if is_last {
-                                    Command.stdout(std::process::Stdio::inherit())
+                                    cmd.stdout(std::process::Stdio::inherit());
                                 }
 
                                 match cmd.spawn() {
