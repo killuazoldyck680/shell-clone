@@ -606,11 +606,18 @@ fn main() {
                                     Ok(mut child) => {
                                         if let Some(text) = piped_text {
                                             if let Some(mut stdin) = child.stdin.take() {
-                                                let _ = std::io::Write::write_all(&mut stdin);
+                                                let _ = std::io::Write::write_all(&mut stdin, text.as_bytes());
                                             }
                                             
 
                                         }
+
+                                      if !is_last {
+    if let Some(stdout) = child.stdout.take() {
+        prev_stdin = Some(std::process::Stdio::from(stdout));
+    }
+}
+children.push(child);  
                                     }
 
                                     
@@ -630,16 +637,16 @@ fn main() {
                    
 
                    if is_builtin {
-                        let Some(stdin_pipe) = prev_stdin.take() {
+                       if let Some(stdin_pipe) = prev_stdin.take() {
                         
                            std::io::BufReader::new(stdin_pipe) 
 
-                           let out = format!("{echo}{type}");
+                           let out = format!("{cmd_name}{cmd_args}");
 
                            if !is_last {
                             prev_pipe_data = Some(out);
                            } else if is_last {
-                               print!("{out}")
+                               print!("{out}");
                            }
                         }
 
@@ -651,8 +658,9 @@ fn main() {
 
                    for mut child in children {
                     let _ = child.wait();
-                    continue;
+                    
                    }
+                   continue;
 
 
                     
