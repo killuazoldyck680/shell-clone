@@ -588,10 +588,8 @@ fn main() {
                                let mut piped_text: Option<String> = None; 
 
                               cmd.stdin(std::process::Stdio::piped())      
-                                     } else if {
-                                let Some(stdin_pipe) = prev_stdin.take();
-                                
-                                Command.stdin(stdin_pipe);
+                                     } else if let Some(stdin_pipe) = prev_stdin.take() {                              
+                                cmd.stdin(stdin_pipe);
 
                                 if !is_last {
                                    Command.stdout(std::process::Stdio::piped())
