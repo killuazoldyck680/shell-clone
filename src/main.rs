@@ -584,9 +584,10 @@ fn main() {
                         Some(cmd_path) => {
                          let mut cmd =    std::process::Command::new(cmd_path).args(cmd_args);
 
-                            if let Some(text) = prev_pipe_data.take() {
-                               let mut piped_text: Option<String> = None; 
+                            let mut piped_text: Option<String> = None; 
 
+                            if let Some(text) = prev_pipe_data.take() {
+                               piped_text = Some(text);
                               cmd.stdin(std::process::Stdio::piped())      
                                      } else if let Some(stdin_pipe) = prev_stdin.take() {                              
                                 cmd.stdin(stdin_pipe);
