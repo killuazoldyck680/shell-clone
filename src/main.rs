@@ -586,7 +586,8 @@ fn main() {
 
                             if let Some(text) = prev_pipe_data.take() {
                                let mut piped_text: Option<String> = None; 
-                                
+
+                              cmd.stdin(std::process::Stdio::piped())      
                                      } else if {
                                 let Some(stdin_pipe) = prev_stdin.take();
                                 
