@@ -608,7 +608,7 @@ fn main() {
 
                                             let _ = std::io::Write::write_all(child.stdin.take());
 
-                                            
+
                                         }
                                     }
                                 }
@@ -638,9 +638,11 @@ fn main() {
 
 
                     if is_builtin {
-                        if prev_pipe_data == Some(incoming_str) {
+                        let Some(stdin_pipe) = prev_stdin.take() {
                         
-                            BufRead::lines(BufReader::new())
+                           std::io::BufReader::new(stdin_pipe) 
+
+                           let out = format!("{echo}{type}");
                         }
 
                     }
