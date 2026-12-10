@@ -585,9 +585,9 @@ fn main() {
                          let mut cmd =    std::process::Command::new(cmd_path).args(cmd_args);
 
                             if let Some(text) = prev_pipe_data.take() {
-                                if let Some(ref_text) = prev_pipe_data.take() {
-                                    Command.stdin(std::process::Stdio::piped())
-                                }                            } else if {
+                               let mut piped_text: Option<String> = None; 
+                                
+                                     } else if {
                                 let Some(stdin_pipe) = prev_stdin.take();
                                 
                                 Command.stdin(stdin_pipe);
