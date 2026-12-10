@@ -632,12 +632,8 @@ fn main() {
                     }
                    }
 
-                    
 
-                   }
-
-
-                    if is_builtin {
+                   if is_builtin {
                         let Some(stdin_pipe) = prev_stdin.take() {
                         
                            std::io::BufReader::new(stdin_pipe) 
@@ -652,6 +648,18 @@ fn main() {
                         }
 
                     }
+
+                    
+
+                   }
+
+                   for mut child in children {
+                    let _ = child.wait();
+                    continue;
+                   }
+
+
+                    
                    
                 }
                     
