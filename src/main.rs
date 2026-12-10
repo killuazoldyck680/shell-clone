@@ -602,7 +602,15 @@ fn main() {
                                 }
 
                                 match cmd.spawn() {
-                                    
+                                    Ok(mut child) => {
+                                        if let Some(text) = piped_text {
+                                            child.stdin.take();
+
+                                            let _ = std::io::Write::write_all(child.stdin.take());
+
+                                            
+                                        }
+                                    }
                                 }
 
                             
