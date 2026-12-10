@@ -591,14 +591,19 @@ fn main() {
                                      } else if let Some(stdin_pipe) = prev_stdin.take() {                              
                                 cmd.stdin(stdin_pipe);
 
-                                if !is_last {
+                                
+                                
+                            }
+
+                            if !is_last {
                                    Command.stdout(std::process::Stdio::piped())
                                 } else if is_last {
                                     Command.stdout(std::process::Stdio::inherit())
                                 }
 
-                                
-                            }
+                                match cmd.spawn() {
+                                    
+                                }
 
                             
                         }
