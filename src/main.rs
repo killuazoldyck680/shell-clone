@@ -83,6 +83,43 @@ fn find_completions(arg: &str) -> Vec<String> {
         })
         .collect::<Vec<String>>()
 }
+
+fn resolve_executable(name: &str, path_env: &str, delimiter: char) -> Option<String> {
+    if (name.contains('/') || name.contains('\\')) && std::path::Path::new(name).is_file() {
+        return Some(name.to_string());
+    }
+
+    for dir in path_env.split(delimiter) {
+        let mut full_path = format!("{dir}/{name}");
+        let mut exists = std::path::Path::new(&full_path).exists();
+
+        if !exists && cfg!(windows) {
+            let exe_path = format!("{dir}/{name}.exe");
+            if std::path::Path::new(&exe_path).exists() {
+                full_path = exe_path;
+                exists = true;
+            }
+        }
+
+        if exists {
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                if let Ok(metadata) = std::fs::metadata(&full_path) {
+                    if metadata.permissions().mode() & 0o111 == 0 {
+                        continue;
+                    }
+                } else {
+                    continue;
+                }
+            }
+            return Some(full_path);
+        }
+    }
+
+    None
+}
+
 fn main() {
     let mut last_tab_input: Option<String> = None;
 
@@ -498,6 +535,7 @@ fn main() {
         }
 
       if args.is_empty() { continue; }  
+
 if args.iter().any(|s| s == "|") {
     let path_env = std::env::var("PATH").unwrap_or_default();
     let delimiter = if cfg!(windows) { ';' } else { ':' };
@@ -518,9 +556,11 @@ if args.iter().any(|s| s == "|") {
     }
 
     let mut prev_stdin: Option<std::process::Stdio> = None;
+    let mut prev_child_stdout: Option<std::process::ChildStdout> = None;
     let mut prev_pipe_data: Option<String> = None;
     let mut children: Vec<std::process::Child> = Vec::new();
     let mut pipeline_failed = false;
+    let mut should_exit = false;
 
     for (idx, stage) in stages.iter().enumerate() {
         let total_stages = stages.len();
@@ -530,46 +570,7 @@ if args.iter().any(|s| s == "|") {
         let is_builtin = matches!(cmd_name, "echo" | "type" | "exit");
 
         if !is_builtin {
-            let mut exec_path: Option<String> = None;
-
-            if (cmd_name.contains('/') || cmd_name.contains('\\'))
-                && std::path::Path::new(cmd_name).is_file()
-            {
-                exec_path = Some(cmd_name.to_string());
-            }
-
-            if exec_path.is_none() {
-                for dir in path_env.split(delimiter) {
-                    let mut full_path = format!("{dir}/{cmd_name}");
-                    let mut exists = std::path::Path::new(&full_path).exists();
-
-                    if !exists && cfg!(windows) {
-                        let exe_path = format!("{dir}/{cmd_name}.exe");
-                        if std::path::Path::new(&exe_path).exists() {
-                            full_path = exe_path;
-                            exists = true;
-                        }
-                    }
-
-                    if exists {
-                        #[cfg(unix)]
-                        {
-                            use std::os::unix::fs::PermissionsExt;
-                            if let Ok(metadata) = std::fs::metadata(&full_path) {
-                                if metadata.permissions().mode() & 0o111 == 0 {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        }
-                        exec_path = Some(full_path);
-                        break;
-                    }
-                }
-            }
-
-            let Some(cmd_path) = exec_path else {
+            let Some(cmd_path) = resolve_executable(cmd_name, &path_env, delimiter) else {
                 println!("{cmd_name}: not found");
                 pipeline_failed = true;
                 break;
@@ -580,8 +581,13 @@ if args.iter().any(|s| s == "|") {
 
             let mut piped_text: Option<String> = None;
             if let Some(text) = prev_pipe_data.take() {
+                drop(prev_stdin.take());
+                drop(prev_child_stdout.take());
                 piped_text = Some(text);
                 cmd.stdin(std::process::Stdio::piped());
+            } else if let Some(stdout) = prev_child_stdout.take() {
+                drop(prev_stdin.take());
+                cmd.stdin(std::process::Stdio::from(stdout));
             } else if let Some(stdin_pipe) = prev_stdin.take() {
                 cmd.stdin(stdin_pipe);
             }
@@ -602,7 +608,7 @@ if args.iter().any(|s| s == "|") {
 
                     if !is_last {
                         if let Some(stdout) = child.stdout.take() {
-                            prev_stdin = Some(std::process::Stdio::from(stdout));
+                            prev_child_stdout = Some(stdout);
                         }
                     }
                     children.push(child);
@@ -615,8 +621,15 @@ if args.iter().any(|s| s == "|") {
         } else {
             let mut incoming_lines: Vec<String> = Vec::new();
             if let Some(text) = prev_pipe_data.take() {
-                for line in text.lines() {
-                    incoming_lines.push(line.to_string());
+                drop(prev_stdin.take());
+                drop(prev_child_stdout.take());
+                incoming_lines.extend(text.lines().map(ToString::to_string));
+            } else if let Some(stdout) = prev_child_stdout.take() {
+                drop(prev_stdin.take());
+                use std::io::BufRead;
+                let reader = std::io::BufReader::new(stdout);
+                for line in reader.lines().map_while(Result::ok) {
+                    incoming_lines.push(line);
                 }
             } else if let Some(stdin_pipe) = prev_stdin.take() {
                 drop(stdin_pipe);
@@ -639,42 +652,17 @@ if args.iter().any(|s| s == "|") {
                     for arg in cmd_args {
                         if matches!(arg.as_str(), "echo" | "type" | "exit") {
                             out.push_str(&format!("{arg} is a shell builtin\n"));
+                        } else if let Some(resolved) =
+                            resolve_executable(arg, &path_env, delimiter)
+                        {
+                            out.push_str(&format!("{arg} is {resolved}\n"));
                         } else {
-                            let mut found_path: Option<String> = None;
-                            for dir in path_env.split(delimiter) {
-                                let mut full_path = format!("{dir}/{arg}");
-                                let mut exists = std::path::Path::new(&full_path).exists();
-                                if !exists && cfg!(windows) {
-                                    let exe_path = format!("{dir}/{arg}.exe");
-                                    if std::path::Path::new(&exe_path).exists() {
-                                        full_path = exe_path;
-                                        exists = true;
-                                    }
-                                }
-                                if exists {
-                                    #[cfg(unix)]
-                                    {
-                                        use std::os::unix::fs::PermissionsExt;
-                                        if let Ok(metadata) = std::fs::metadata(&full_path) {
-                                            if metadata.permissions().mode() & 0o111 == 0 {
-                                                continue;
-                                            }
-                                        } else {
-                                            continue;
-                                        }
-                                    }
-                                    found_path = Some(full_path);
-                                    break;
-                                }
-                            }
-                            match found_path {
-                                Some(resolved) => out.push_str(&format!("{arg} is {resolved}\n")),
-                                None => out.push_str(&format!("{arg}: not found\n")),
-                            }
+                            out.push_str(&format!("{arg}: not found\n"));
                         }
                     }
                 }
                 "exit" => {
+                    should_exit = true;
                     break;
                 }
                 _ => {}
@@ -683,19 +671,26 @@ if args.iter().any(|s| s == "|") {
             if !is_last {
                 prev_pipe_data = Some(out);
             } else {
+                use std::io::Write;
                 print!("{out}");
+                let _ = std::io::stdout().flush();
             }
         }
     }
+
+    drop(prev_stdin.take());
+    drop(prev_child_stdout.take());
 
     for mut child in children {
         let _ = child.wait();
     }
 
     let _ = pipeline_failed;
+    if should_exit {
+        break;
+    }
     continue;
-}
-                    
+}                    
                    
                 
                     
