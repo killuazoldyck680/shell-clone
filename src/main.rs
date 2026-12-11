@@ -700,123 +700,8 @@ if args.iter().any(|s| s == "|") {
                 
                     
 
-                let mut left_exec = None;
+                
 
-                let mut right_exec = None;
-
-
-            let left_slice = &args[..pipe_idx];
-
-            let right_slice = &args[pipe_idx + 1..];
-
-            if left_slice.is_empty() || right_slice.is_empty() {
-                println!("Error");
-                continue;
-            }
-
-            
-
-            let left_arg = &left_slice[1..];
-
-            let right_arg = &right_slice[1..];
-
-            let left_command = left_slice[0].as_str();
-
-            let right_command = right_slice[0].as_str();
-
-            let mut left_is_builtin = false;
-
-            let mut right_is_builtin = false;
-
-            if left_command == "echo" || left_command == "type" {
-                left_is_builtin = true;
-            } 
-            
-             if right_command == "echo" || right_command == "type" {
-                right_is_builtin = true;
-            }
-
-            if !left_is_builtin {
-                if (left_command.contains('/') || left_command.contains('\\')) && std::path::Path::new(left_command).is_file() {
-     left_exec = Some(left_command.to_string());
-}
-                if left_exec.is_none() {
-                     for dir in path.split(delimiter) {
-                    let mut full_path = format!("{dir}/{left_command}");
-                    let file_path = std::path::Path::new(&full_path);
-                    let mut exists = file_path.exists();
-
-                    
-                    if !exists && cfg!(windows) {
-                        let exe_path = format!("{dir}/{left_command}.exe");
-                        if std::path::Path::new(&exe_path).exists() {
-                            full_path = exe_path;
-                            exists = true;
-                        }
-                    }
-
-                    if exists {
-                        #[cfg(unix)]
-                        {
-                            use std::os::unix::fs::PermissionsExt;
-                            if let Ok(metadata) = std::fs::metadata(&full_path) {
-                                if metadata.permissions().mode() & 0o111 == 0 {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        }
-                        left_exec = Some(full_path);
-                        break;
-                    }
-                }
-
-                }
-
-            }
-
-            if !right_is_builtin {
-                if (right_command.contains('/') || right_command.contains('\\')) && std::path::Path::new(right_command).is_file() {
-
-
-     right_exec = Some(right_command.to_string());
-}
-                if right_exec.is_none() {
-                     for dir in path.split(delimiter) {
-                    let mut full_path = format!("{dir}/{right_command}");
-                    let file_path = std::path::Path::new(&full_path);
-                    let mut exists = file_path.exists();
-
-                    
-                    if !exists && cfg!(windows) {
-                        let exe_path = format!("{dir}/{right_command}.exe");
-                        if std::path::Path::new(&exe_path).exists() {
-                            full_path = exe_path;
-                            exists = true;
-                        }
-                    }
-
-                    if exists {
-                        #[cfg(unix)]
-                        {
-                            use std::os::unix::fs::PermissionsExt;
-                            if let Ok(metadata) = std::fs::metadata(&full_path) {
-                                if metadata.permissions().mode() & 0o111 == 0 {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        }
-                        right_exec = Some(full_path);
-                        break;
-                    }
-                }
-
-                }
-            }
-/* 
             if left_is_builtin && !right_is_builtin {
                 match right_exec {
                   Some(right_path) => {
@@ -993,10 +878,10 @@ if args.iter().any(|s| s == "|") {
             continue;
         }
     }
-} */
+} 
 
 
-/* if left_is_builtin && right_is_builtin {
+ if left_is_builtin && right_is_builtin {
     let mut output = String::new();
 
     if left_command == "echo" {
@@ -1110,9 +995,9 @@ if args.iter().any(|s| s == "|") {
     }
     continue;
 }
- */
+ 
 
-    /* if !left_is_builtin && !right_is_builtin {
+     if !left_is_builtin && !right_is_builtin {
         let left_path = match left_exec {
         Some(path) => path,
         None => {
@@ -1174,7 +1059,7 @@ if args.iter().any(|s| s == "|") {
     }
     }
 
-     */        
+             
 
 
 
