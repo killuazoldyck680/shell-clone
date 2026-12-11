@@ -498,62 +498,51 @@ fn main() {
         }
 
       if args.is_empty() { continue; }  
+if args.iter().any(|s| s == "|") {
+    let path_env = std::env::var("PATH").unwrap_or_default();
+    let delimiter = if cfg!(windows) { ';' } else { ':' };
 
-        if  args.iter().any(|s| s == "|") {
-            let path = std::env::var("PATH").unwrap_or_default();
-                let delimiter = if cfg!(windows) { ';' } else { ':' };
+    let mut stages: Vec<&[String]> = Vec::new();
+    let mut start = 0;
+    for (i, token) in args.iter().enumerate() {
+        if token == "|" {
+            stages.push(&args[start..i]);
+            start = i + 1;
+        }
+    }
+    stages.push(&args[start..]);
 
-                let mut stages = Vec::new();
+    if stages.is_empty() || stages.iter().any(|s| s.is_empty()) {
+        println!("Error");
+        continue;
+    }
 
-               let  mut prev_stdin: Option<std::process::Stdio> = None;
+    let mut prev_stdin: Option<std::process::Stdio> = None;
+    let mut prev_pipe_data: Option<String> = None;
+    let mut children: Vec<std::process::Child> = Vec::new();
+    let mut pipeline_failed = false;
 
-               let mut  prev_pipe_data: Option<String> = None;
+    for (idx, stage) in stages.iter().enumerate() {
+        let total_stages = stages.len();
+        let is_last = idx + 1 == total_stages;
+        let cmd_name = stage[0].as_str();
+        let cmd_args = &stage[1..];
+        let is_builtin = matches!(cmd_name, "echo" | "type" | "exit");
 
-               let mut children: Vec<std::process::Child> = Vec::new();
+        if !is_builtin {
+            let mut exec_path: Option<String> = None;
 
-                let mut start = 0;
+            if (cmd_name.contains('/') || cmd_name.contains('\\'))
+                && std::path::Path::new(cmd_name).is_file()
+            {
+                exec_path = Some(cmd_name.to_string());
+            }
 
-                for (i, token) in args.iter().enumerate() {
-                        if token == "|" {
-                            stages.push(&args[start..i]);
-                            start = i + 1;
-                        }
-                    }
-
-                    stages.push(&args[start..]);
-                
-
-                if stages.is_empty() || stages.iter().any(|s| s.is_empty()) {
-                    println!("Error");
-                    continue;
-                }
-
-                for (idx, stage) in stages.iter().enumerate() {
-                   let total_stages = stages.len();
-
-                   let is_last = idx + 1 == total_stages;
-
-                   let cmd_name = stage[0].as_str(); 
-
-                   let cmd_args = &stage[1..];
-
-                   let is_builtin = cmd_name == "echo" || cmd_name == "type" || cmd_name == "exit";
-
-                   let mut exec_path: Option<String> = None;
-
-                   
-                   if !is_builtin {
-                    if (cmd_name.contains('/') || cmd_name.contains('\\')) && std::path::Path::new(cmd_name).is_file() {
-                        exec_path = Some(cmd_name.to_string())
-                    }
-
-                    if exec_path.is_none() {
-                        for dir in path.split(delimiter) {
+            if exec_path.is_none() {
+                for dir in path_env.split(delimiter) {
                     let mut full_path = format!("{dir}/{cmd_name}");
-                    let file_path = std::path::Path::new(&full_path);
-                    let mut exists = file_path.exists();
+                    let mut exists = std::path::Path::new(&full_path).exists();
 
-                    
                     if !exists && cfg!(windows) {
                         let exe_path = format!("{dir}/{cmd_name}.exe");
                         if std::path::Path::new(&exe_path).exists() {
@@ -578,94 +567,137 @@ fn main() {
                         break;
                     }
                 }
-                    }
+            }
 
-                    match exec_path {
-                        Some(cmd_path) => {
-                         let mut cmd =    std::process::Command::new(cmd_path).args(cmd_args);
+            let Some(cmd_path) = exec_path else {
+                println!("{cmd_name}: not found");
+                pipeline_failed = true;
+                break;
+            };
 
-                            let mut piped_text: Option<String> = None; 
+            let mut cmd = std::process::Command::new(cmd_path);
+            cmd.args(cmd_args);
 
-                            if let Some(text) = prev_pipe_data.take() {
-                               piped_text = Some(text);
-                              cmd.stdin(std::process::Stdio::piped());   
-                                     } else if let Some(stdin_pipe) = prev_stdin.take() {                              
-                                cmd.stdin(stdin_pipe);
+            let mut piped_text: Option<String> = None;
+            if let Some(text) = prev_pipe_data.take() {
+                piped_text = Some(text);
+                cmd.stdin(std::process::Stdio::piped());
+            } else if let Some(stdin_pipe) = prev_stdin.take() {
+                cmd.stdin(stdin_pipe);
+            }
 
-                                
-                                
-                            }
+            if !is_last {
+                cmd.stdout(std::process::Stdio::piped());
+            } else {
+                cmd.stdout(std::process::Stdio::inherit());
+            }
 
-                            if !is_last {
-                                   cmd.stdout(std::process::Stdio::piped());
-                                } else if is_last {
-                                    cmd.stdout(std::process::Stdio::inherit());
-                                }
-
-                                match cmd.spawn() {
-                                    Ok(mut child) => {
-                                        if let Some(text) = piped_text {
-                                            if let Some(mut stdin) = child.stdin.take() {
-                                                let _ = std::io::Write::write_all(&mut stdin, text.as_bytes());
-                                            }
-                                            
-
-                                        }
-
-                                      if !is_last {
-    if let Some(stdout) = child.stdout.take() {
-        prev_stdin = Some(std::process::Stdio::from(stdout));
-    }
-}
-children.push(child);  
-                                    }
-
-                                    
-                                }
-
-                            
-                        }
-
-                        None => {
-                            println!("{cmd_name}: not found");
-
-                            continue;
+            match cmd.spawn() {
+                Ok(mut child) => {
+                    if let Some(text) = piped_text {
+                        if let Some(mut stdin) = child.stdin.take() {
+                            let _ = std::io::Write::write_all(&mut stdin, text.as_bytes());
                         }
                     }
-                   }
 
-                   
-
-                   if is_builtin {
-                       if let Some(stdin_pipe) = prev_stdin.take() {
-                        
-                           std::io::BufReader::new(stdin_pipe) 
-
-                           let out = format!("{cmd_name}{cmd_args}");
-
-                           if !is_last {
-                            prev_pipe_data = Some(out);
-                           } else if is_last {
-                               print!("{out}");
-                           }
+                    if !is_last {
+                        if let Some(stdout) = child.stdout.take() {
+                            prev_stdin = Some(std::process::Stdio::from(stdout));
                         }
-
                     }
-
-                    
-
-                   }
-
-                   for mut child in children {
-                    let _ = child.wait();
-                    
-                   }
-                   continue;
-
-
-                    
-                   
+                    children.push(child);
                 }
+                Err(_) => {
+                    pipeline_failed = true;
+                    break;
+                }
+            }
+        } else {
+            let mut incoming_lines: Vec<String> = Vec::new();
+            if let Some(text) = prev_pipe_data.take() {
+                for line in text.lines() {
+                    incoming_lines.push(line.to_string());
+                }
+            } else if let Some(stdin_pipe) = prev_stdin.take() {
+                drop(stdin_pipe);
+            }
+
+            let mut out = String::new();
+            match cmd_name {
+                "echo" => {
+                    if !cmd_args.is_empty() {
+                        out.push_str(&cmd_args.join(" "));
+                        out.push('\n');
+                    } else {
+                        for line in incoming_lines {
+                            out.push_str(&line);
+                            out.push('\n');
+                        }
+                    }
+                }
+                "type" => {
+                    for arg in cmd_args {
+                        if matches!(arg.as_str(), "echo" | "type" | "exit") {
+                            out.push_str(&format!("{arg} is a shell builtin\n"));
+                        } else {
+                            let mut found_path: Option<String> = None;
+                            for dir in path_env.split(delimiter) {
+                                let mut full_path = format!("{dir}/{arg}");
+                                let mut exists = std::path::Path::new(&full_path).exists();
+                                if !exists && cfg!(windows) {
+                                    let exe_path = format!("{dir}/{arg}.exe");
+                                    if std::path::Path::new(&exe_path).exists() {
+                                        full_path = exe_path;
+                                        exists = true;
+                                    }
+                                }
+                                if exists {
+                                    #[cfg(unix)]
+                                    {
+                                        use std::os::unix::fs::PermissionsExt;
+                                        if let Ok(metadata) = std::fs::metadata(&full_path) {
+                                            if metadata.permissions().mode() & 0o111 == 0 {
+                                                continue;
+                                            }
+                                        } else {
+                                            continue;
+                                        }
+                                    }
+                                    found_path = Some(full_path);
+                                    break;
+                                }
+                            }
+                            match found_path {
+                                Some(resolved) => out.push_str(&format!("{arg} is {resolved}\n")),
+                                None => out.push_str(&format!("{arg}: not found\n")),
+                            }
+                        }
+                    }
+                }
+                "exit" => {
+                    break;
+                }
+                _ => {}
+            }
+
+            if !is_last {
+                prev_pipe_data = Some(out);
+            } else {
+                print!("{out}");
+            }
+        }
+    }
+
+    for mut child in children {
+        let _ = child.wait();
+    }
+
+    let _ = pipeline_failed;
+    continue;
+}
+                    
+                   
+                
                     
 
                 let mut left_exec = None;
@@ -784,7 +816,7 @@ children.push(child);
 
                 }
             }
-
+/* 
             if left_is_builtin && !right_is_builtin {
                 match right_exec {
                   Some(right_path) => {
@@ -961,10 +993,10 @@ children.push(child);
             continue;
         }
     }
-}
+} */
 
 
-if left_is_builtin && right_is_builtin {
+/* if left_is_builtin && right_is_builtin {
     let mut output = String::new();
 
     if left_command == "echo" {
@@ -1078,9 +1110,9 @@ if left_is_builtin && right_is_builtin {
     }
     continue;
 }
+ */
 
-
-    if !left_is_builtin && !right_is_builtin {
+    /* if !left_is_builtin && !right_is_builtin {
         let left_path = match left_exec {
         Some(path) => path,
         None => {
@@ -1142,7 +1174,7 @@ if left_is_builtin && right_is_builtin {
     }
     }
 
-            
+     */        
 
 
 
