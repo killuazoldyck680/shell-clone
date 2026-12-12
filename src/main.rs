@@ -151,6 +151,8 @@ fn main() {
         }
     }
 
+    
+
     let snapshot: Vec<(u64, String, String)> = job_entries
         .iter()
         .filter(|job| job.status == "Done")
@@ -459,6 +461,8 @@ fn main() {
         if input.is_empty() {
             continue;
         }
+
+        str::trim(input);
 
         let mut args: Vec<String> = Vec::new();
 
