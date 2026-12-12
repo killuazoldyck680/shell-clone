@@ -798,7 +798,7 @@ if args.iter().any(|s| s == "|") {
             "type" => {
                 if let Some(target) = args.first() {
                     match target.as_str() {
-                        "echo" | "type" | "exit" | "pwd" | "cd" | "complete" | "jobs" => {
+                        "echo" | "type" | "exit" | "pwd" | "cd" | "complete" | "jobs" | "history" => {
                             println!("{} is a shell builtin", target);
                         }
                         _ => {
