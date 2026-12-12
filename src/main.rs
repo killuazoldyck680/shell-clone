@@ -464,6 +464,9 @@ fn main() {
 
         str::trim(input);
 
+        str::is_empty(input);
+
+
         let mut args: Vec<String> = Vec::new();
 
         let mut current_arg = String::new();
