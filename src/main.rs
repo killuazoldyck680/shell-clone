@@ -676,6 +676,12 @@ if args.iter().any(|s| s == "|") {
                     should_exit = true;
                     break;
                 }
+
+                "history" => {
+                    for (i,entry) in &storage.iter().enumerate() {
+
+                    }
+                }
                 _ => {}
             }
 
