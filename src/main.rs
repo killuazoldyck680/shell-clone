@@ -139,7 +139,7 @@ fn main() {
 
     let mut job_entries: Vec<JobStorage> = Vec::new();
 
-
+    let storage = Vec::new();
 
 
     loop {
