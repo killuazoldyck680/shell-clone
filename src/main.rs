@@ -462,11 +462,13 @@ fn main() {
             continue;
         }
 
-       let trimmed_slice = String::trim(input);
+       let trimmed_slice = input.trim();
 
-        str::is_empty(input);
+        if !trimmed_slice.is_empty() {
+            storage.push(trimmed_slice.to_owned());
+        }
 
-        Vec::push(storage, str::to_owned(input));
+    
 
 
         let mut args: Vec<String> = Vec::new();
@@ -576,7 +578,7 @@ if args.iter().any(|s| s == "|") {
         let is_last = idx + 1 == total_stages;
         let cmd_name = stage[0].as_str();
         let cmd_args = &stage[1..];
-        let is_builtin = matches!(cmd_name, "echo" | "type" | "exit");
+        let is_builtin = matches!(cmd_name, "echo" | "type" | "exit" | "history");
 
         if !is_builtin {
             let Some(cmd_path) = resolve_executable(cmd_name, &path_env, delimiter) else {
