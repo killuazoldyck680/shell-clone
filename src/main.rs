@@ -462,7 +462,7 @@ fn main() {
             continue;
         }
 
-        str::trim(input);
+       let trimmed_slice = String::trim(input);
 
         str::is_empty(input);
 
