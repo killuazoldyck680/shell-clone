@@ -954,6 +954,12 @@ if args.iter().any(|s| s == "|") {
     }
 }
 
+"history" => {
+    for (i, entry) in storage.iter().enumerate() {
+        let line = i + 1;
+        println!("{line:>5}  {entry}");
+    }
+}
             
             _ => {
                
