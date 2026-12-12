@@ -466,6 +466,8 @@ fn main() {
 
         str::is_empty(input);
 
+        Vec::push(storage, str::to_owned(input));
+
 
         let mut args: Vec<String> = Vec::new();
 
