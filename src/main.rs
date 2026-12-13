@@ -687,6 +687,10 @@ if args.iter().any(|s| s == "|") {
                     let first = args.get(1);
 
                     let slice = slice::first(first);
+
+                    match slice {
+                        
+                    }
                 }
                 _ => {}
             }
