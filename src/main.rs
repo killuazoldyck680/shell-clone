@@ -689,6 +689,13 @@ if args.iter().any(|s| s == "|") {
                         0
                     }
                    };
+
+                   if cmd_args.first().and_then(|s| s.as_str().parse()::<usize>()).is_some() || cmd_args.is_empty() {
+                    for (i, entry) in storage.iter().enumerate().skip(start) {
+            let line = i + 1;
+            out.push_str(&format!("{line:>5}  {entry}\n"));
+        }
+    }
                 }
                 _ => {}
             }
