@@ -1,3 +1,4 @@
+use core::slice;
 use std::collections::HashMap;
 use std::env::args;
 use std::fmt::format;
@@ -684,6 +685,8 @@ if args.iter().any(|s| s == "|") {
                     }
 
                     let first = args.get(1);
+
+                    let slice = slice::first(first);
                 }
                 _ => {}
             }
