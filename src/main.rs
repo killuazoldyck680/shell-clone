@@ -679,19 +679,16 @@ if args.iter().any(|s| s == "|") {
                 }
 
                 "history" => {
-                    for (i,entry) in storage.iter().enumerate() {
-                        let line = i + 1;
-                        out.push_str(&format!("{line:>5}  {entry}\n"));
+                   let start = match cmd_args.first().map(|s| s.as_str().parse()::<usize>()) {
+                    Some(Ok(n)) => storage.len().saturating_sub(n),
+
+                    None => 0,
+
+                    Some(Err(_)) => {
+                        out.push_str("Error\n");
+                        0
                     }
-
-                    let first = cmd_args.first();
-
-
-
-                    
-                    match first {
-                        Some(Ok(n)) => storage.len().saturating_sub(n)
-                    }
+                   };
                 }
                 _ => {}
             }
