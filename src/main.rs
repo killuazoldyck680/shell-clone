@@ -684,12 +684,13 @@ if args.iter().any(|s| s == "|") {
                         out.push_str(&format!("{line:>5}  {entry}\n"));
                     }
 
-                    let first = args.get(1);
+                    let first = cmd_args.first();
 
-                    let slice = slice::first(first);
 
-                    match slice {
-                        
+
+                    
+                    match first {
+
                     }
                 }
                 _ => {}
