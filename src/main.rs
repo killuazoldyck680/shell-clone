@@ -682,6 +682,8 @@ if args.iter().any(|s| s == "|") {
                         let line = i + 1;
                         out.push_str(&format!("{line:>5}  {entry}\n"));
                     }
+
+                    let first = args.get(1);
                 }
                 _ => {}
             }
