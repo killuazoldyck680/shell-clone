@@ -690,7 +690,7 @@ if args.iter().any(|s| s == "|") {
 
                     
                     match first {
-
+                        Some(Ok(n)) => storage.len().saturating_sub(n)
                     }
                 }
                 _ => {}
