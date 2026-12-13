@@ -967,13 +967,20 @@ if args.iter().any(|s| s == "|") {
 }
 
 "history" => {
-    for (i, entry) in storage.iter().enumerate() {
+    let start = match args.first().map(|s| s.as_str().parse::<usize>()) {
+        Some(Ok(n)) => storage.len().saturating_sub(n),
+        None => 0,
+        Some(Err(_)) => {
+            println!("Error");
+            continue; // change to `return` if this match is inside a function, not `loop`
+        }
+    };
+
+    for (i, entry) in storage.iter().enumerate().skip(start) {
         let line = i + 1;
         println!("{line:>5}  {entry}");
     }
-}
-            
-            _ => {
+}            _ => {
                
                 let path = std::env::var("PATH").unwrap_or_default();
                 let delimiter = if cfg!(windows) { ';' } else { ':' };
