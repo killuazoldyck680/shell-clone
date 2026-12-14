@@ -195,13 +195,15 @@ fn main() {
 
         let mut input = String::new();
 
+                let mut cursor: Option<usize> = None;
+
+                    let mut draft_buffer: Option<String> = None;
+
         loop {
             let event = crossterm::event::read().unwrap();
 
             
-                    let mut cursor: Option<usize> = None;
-
-                    let mut draft_buffer: Option<String> = None;
+            
 
             match event {
                 Event::Key(key_event) => {
@@ -481,7 +483,9 @@ fn main() {
                             if let Some(entry) = storage.get(next_idx) {
                                 input.clear();
                                 input.push_str(entry);
-                                print!("\r\x1b[K$ {}", input)
+                                print!("\r\x1b[K$ {}", input);
+                                io::stdout().flush().unwrap();
+        last_tab_input = None;
                             }
                         }
                         _ => {}
