@@ -499,15 +499,26 @@ fn main() {
                             if next_idx < storage.len() {
                                 cursor = Some(next_idx);
 
-                            }
-                            
-                             if let Some(entry) = storage.get(next_idx) {
+                                if let Some(entry) = storage.get(next_idx) {
                                 input.clear();
                                 input.push_str(entry);
                                 print!("\r\x1b[K$ {}", input);
                                 io::stdout().flush().unwrap();
         last_tab_input = None;
                             }
+
+                                
+
+                            } else {
+                                cursor = None;
+
+                                input = draft_buffer.take().unwrap_or_default();
+                                print!("\r\x1b[K$ {}", input);
+                                io::stdout().flush().unwrap();
+        last_tab_input = None;
+                            }
+                            
+                             
 
                         }
                         _ => {}
