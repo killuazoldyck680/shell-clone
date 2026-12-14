@@ -490,7 +490,14 @@ fn main() {
                         }
 
                         crossterm::event::KeyCode::Down => {
-                            
+                            let next_idx = match cursor {
+                                Some(idx) => idx.saturating_sub(1),
+
+                                None => storage.len().saturating_sub(1),
+                            };
+
+                            cursor = Some(next_idx);
+
                         }
                         _ => {}
                     }
