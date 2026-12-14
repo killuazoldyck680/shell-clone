@@ -461,8 +461,10 @@ fn main() {
                             break; 
                         }
 
-                        crossterm::event::KeyCode::Enter => {
-                            
+                        crossterm::event::KeyCode::Up => {
+                            if Vec::is_empty(storage) {
+                                return;
+                            }
                         }
                         _ => {}
                     }
