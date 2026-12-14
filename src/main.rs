@@ -465,6 +465,10 @@ fn main() {
                             if Vec::is_empty(storage) {
                                 return;
                             }
+
+                            if !cursor {
+                                
+                            }
                         }
                         _ => {}
                     }
