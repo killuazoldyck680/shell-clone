@@ -198,6 +198,11 @@ fn main() {
         loop {
             let event = crossterm::event::read().unwrap();
 
+            
+                    let mut cursor: Option<usize> = None;
+
+                    let mut draft_buffer: Option<String> = None;
+
             match event {
                 Event::Key(key_event) => {
                     //  Only process key press events on Windows to prevent duplication.
@@ -214,9 +219,6 @@ fn main() {
                     }
 
 
-                    let cursor: Option<usize> = None;
-
-                    let draft_buffer: Option<String> = None;
 
                     match key_event.code {
                         crossterm::event::KeyCode::Char(c) => {
@@ -457,6 +459,10 @@ fn main() {
                        crossterm::event::KeyCode::Enter => {
                             println!();
                             break; 
+                        }
+
+                        crossterm::event::KeyCode::Enter => {
+                            
                         }
                         _ => {}
                     }
