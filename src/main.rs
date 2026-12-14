@@ -212,6 +212,9 @@ fn main() {
                         crossterm::terminal::disable_raw_mode().unwrap();
                         std::process::exit(0);
                     }
+
+
+                    let cursor: Option<usize> = None;
                     match key_event.code {
                         crossterm::event::KeyCode::Char(c) => {
                             input.push(c);
