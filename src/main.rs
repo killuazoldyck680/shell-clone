@@ -466,7 +466,7 @@ fn main() {
                                 return;
                             }
 
-                            if !cursor {
+                            match cursor {
                                 
                             }
                         }
