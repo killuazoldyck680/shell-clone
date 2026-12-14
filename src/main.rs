@@ -215,6 +215,9 @@ fn main() {
 
 
                     let cursor: Option<usize> = None;
+
+                    let draft_buffer: Option<String> = None;
+
                     match key_event.code {
                         crossterm::event::KeyCode::Char(c) => {
                             input.push(c);
