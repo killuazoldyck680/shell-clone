@@ -475,6 +475,14 @@ fn main() {
 
                                 None => storage.len().saturating_sub(1),
                             };
+
+                            cursor = Some(next_idx);
+
+                            if let Some(entry) = storage.get(next_idx) {
+                                input.clear();
+                                input.push_str(entry);
+                                print!("\r\x1b[K$ {}", input)
+                            }
                         }
                         _ => {}
                     }
