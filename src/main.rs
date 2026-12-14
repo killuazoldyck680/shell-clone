@@ -493,10 +493,18 @@ fn main() {
                             let next_idx = match cursor {
                                 Some(idx) => idx.saturating_sub(1),
 
-                                None => storage.len().saturating_sub(1),
+                                None => continue
                             };
 
                             cursor = Some(next_idx);
+
+                             if let Some(entry) = storage.get(next_idx) {
+                                input.clear();
+                                input.push_str(entry);
+                                print!("\r\x1b[K$ {}", input);
+                                io::stdout().flush().unwrap();
+        last_tab_input = None;
+                            }
 
                         }
                         _ => {}
