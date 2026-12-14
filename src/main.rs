@@ -462,13 +462,19 @@ fn main() {
                         }
 
                         crossterm::event::KeyCode::Up => {
-                            if Vec::is_empty(storage) {
-                                return;
+                            if storage.is_empty() {
+                                continue;
                             }
 
-                            match cursor {
-                                
+                            if cursor.is_none() {
+                                draft_buffer = Some(input.clone());
                             }
+
+                            let next_idx = match cursor {
+                                Some(idx) => idx.saturating_sub(1),
+
+                                None => storage.len().saturating_sub(1),
+                            };
                         }
                         _ => {}
                     }
