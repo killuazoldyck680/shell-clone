@@ -1040,10 +1040,10 @@ if args.iter().any(|s| s == "|") {
 
     let arg_r = args.get(0);
 
-    if arg_r == "-r" {
-        let new = std::path::Path(args.get(1));
+    if arg_r == matches!(args.first().map(String::as_str), Some("-r")) {
+        let path = std::path::Path(args.get(1));
 
-        std::fs::read_to_string(path)
+        std::fs::read_to_string(new)
     } else {
         let start = match args.first().map(|s| s.as_str().parse::<usize>()) {
         Some(Ok(n)) => storage.len().saturating_sub(n),
