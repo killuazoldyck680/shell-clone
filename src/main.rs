@@ -1041,7 +1041,9 @@ if args.iter().any(|s| s == "|") {
     let arg_r = args.get(0);
 
     if arg_r == "-r" {
-        std::path::Path()
+        let new = std::path::Path(args.get(1));
+
+        std::fs::read_to_string(path)
     } else {
         let start = match args.first().map(|s| s.as_str().parse::<usize>()) {
         Some(Ok(n)) => storage.len().saturating_sub(n),
