@@ -1043,7 +1043,15 @@ if args.iter().any(|s| s == "|") {
     if arg_r == matches!(args.first().map(String::as_str), Some("-r")) {
         let path = std::path::Path(args.get(1));
 
-        std::fs::read_to_string(new)
+       if let Ok(std::fs::read_to_string(new)) {
+
+       } else if args.get(1).is_none {
+           eprintln!("Error")
+       }
+       
+        else {
+           eprintln!("Error")
+       }
     } else {
         let start = match args.first().map(|s| s.as_str().parse::<usize>()) {
         Some(Ok(n)) => storage.len().saturating_sub(n),
