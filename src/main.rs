@@ -1051,6 +1051,10 @@ if args.iter().any(|s| s == "|") {
     }
 
     let arg_r = args.get(1);
+
+    if arg_r == "-r" {
+        std::path::Path()
+    }
 }            _ => {
                
                 let path = std::env::var("PATH").unwrap_or_default();
