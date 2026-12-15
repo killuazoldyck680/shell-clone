@@ -1036,7 +1036,14 @@ if args.iter().any(|s| s == "|") {
 }
 
 "history" => {
-    let start = match args.first().map(|s| s.as_str().parse::<usize>()) {
+    
+
+    let arg_r = args.get(0);
+
+    if arg_r == "-r" {
+        std::path::Path()
+    } else {
+        let start = match args.first().map(|s| s.as_str().parse::<usize>()) {
         Some(Ok(n)) => storage.len().saturating_sub(n),
         None => 0,
         Some(Err(_)) => {
@@ -1049,11 +1056,6 @@ if args.iter().any(|s| s == "|") {
         let line = i + 1;
         println!("{line:>5}  {entry}");
     }
-
-    let arg_r = args.get(1);
-
-    if arg_r == "-r" {
-        std::path::Path()
     }
 }            _ => {
                
