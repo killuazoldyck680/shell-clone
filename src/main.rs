@@ -1049,6 +1049,8 @@ if args.iter().any(|s| s == "|") {
         let line = i + 1;
         println!("{line:>5}  {entry}");
     }
+
+    let arg_r = args.get(1);
 }            _ => {
                
                 let path = std::env::var("PATH").unwrap_or_default();
