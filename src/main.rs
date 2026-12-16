@@ -1045,15 +1045,30 @@ if args.iter().any(|s| s == "|") {
             if first.as_str() == "-r" {
                 let file_path = args.get(1);
 
-                let path = std::path::Path::new(file_path);
+                match file_path {
+                    Some(raw_path) => {
+                        raw_path.as_str();
+                    }
+
+                    None => {
+                        println!("Error");
+                        continue;
+
+                    }
+                }
+
+                let path = std::path::Path::new(raw_path);
 
                 let string_path = std::fs::read_to_string(path);
 
                 match string_path {
-                    Some(file_content) => {
+                    Ok(file_content) => {
+                       let content =  file_content.lines().trim().is_empty().to_owned();
+
+                       storage.push(content);
+
 
                     }
-
                     None => {
                         eprintln!("Error");
                     }
@@ -1076,34 +1091,7 @@ if args.iter().any(|s| s == "|") {
     
 
    
-    if  matches!(args.first().map(String::as_str), Some("-r")) {
-
-
-       
-       if let Ok(std::fs::read_to_string(std::path::Path::new()))  ={
-
-       } else if args.get(1).is_none() {
-           eprintln!("Error")
-       }
-       
-        else {
-           eprintln!("Error")
-       }
-    } else {
-        let start = match args.first().map(|s| s.as_str().parse::<usize>()) {
-        Some(Ok(n)) => storage.len().saturating_sub(n),
-        None => 0,
-        Some(Err(_)) => {
-            println!("Error");
-            continue; // change to `return` if this match is inside a function, not `loop`
-        }
-    };
-
-    for (i, entry) in storage.iter().enumerate().skip(start) {
-        let line = i + 1;  
-        println!("{line:>5}  {entry}");
-    }
-    }
+    
 }            _ => {
                
                 let path = std::env::var("PATH").unwrap_or_default();
