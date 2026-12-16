@@ -1042,7 +1042,9 @@ if args.iter().any(|s| s == "|") {
     match arg_r {
         
         Some(first) => {
-            
+            if first.as_str() == "-r" {
+                
+            }
         }
 
 
