@@ -1044,6 +1044,10 @@ if args.iter().any(|s| s == "|") {
         Some(first) => {
             if first.as_str() == "-r" {
                 let file_path = args.get(1);
+
+                let path = std::path::Path::new(file_path);
+
+                let string_path = std::fs::read_to_string(path);
             }
         }
 
