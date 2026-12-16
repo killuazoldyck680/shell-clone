@@ -1047,7 +1047,7 @@ if args.iter().any(|s| s == "|") {
 
                   match file_path {
                     Some(raw_path) => {
-                        raw_path.as_str();
+                        
 
                          let path = std::path::Path::new(&raw_path);
 
@@ -1056,9 +1056,15 @@ if args.iter().any(|s| s == "|") {
                  match string_path {
                     Ok(file_content) => {
                        for line in file_content.lines() {
-                        if line.trim().is_empty() {
+                        if !line.trim().is_empty() {
                             storage.push(line.trim().to_owned());
+
+                            continue;
+                        } else {
+                            continue;
                         }
+
+                        continue;
                        }
 
 
@@ -1087,10 +1093,18 @@ if args.iter().any(|s| s == "|") {
                 match count {
                     Ok(n) => {
                         let starting_index = storage.len().saturating_sub(n);
+
+                      for (i,entry) in storage.iter().enumerate().skip(starting_index)
+  {
+    println!("{:>5}  {entry}", i + 1)
+                      }
+                      
+                        
                     }
 
                     Err(_) => {
-                        println!("Error")
+                        println!("Error");
+                        continue;
                     }
                 }
             }
@@ -1100,7 +1114,9 @@ if args.iter().any(|s| s == "|") {
 
 
         None => {
-            Vec::iter(storage).Iterator::enumerate.IIterator::skip(0)
+            for storage.iter().enumerate().skip(0) {
+
+            }
         }
     }
 
