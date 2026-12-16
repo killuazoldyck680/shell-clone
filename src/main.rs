@@ -1048,7 +1048,21 @@ if args.iter().any(|s| s == "|") {
                 let path = std::path::Path::new(file_path);
 
                 let string_path = std::fs::read_to_string(path);
+
+                match string_path {
+                    Some(file_content) => {
+
+                    }
+
+                    None => {
+                        eprintln!("Error");
+                    }
+                }
+            } else {
+                let count = first.as_str().parse()::<usize>;
             }
+
+
         }
 
 
