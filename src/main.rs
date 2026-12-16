@@ -1074,7 +1074,17 @@ if args.iter().any(|s| s == "|") {
                     }
                 }
             } else {
-                let count = first.as_str().parse()::<usize>;
+                let count = first.as_str().parse::<usize>();
+
+                match count {
+                    Ok(_) => {
+                        let starting_index = storage.len().saturating_sub(n);
+                    }
+
+                    Err(_) => {
+                        println!("Error")
+                    }
+                }
             }
 
 
