@@ -1036,16 +1036,25 @@ if args.iter().any(|s| s == "|") {
 }
 
 "history" => {
-    
 
     let arg_r = args.get(0);
 
-    if arg_r == matches!(args.first().map(String::as_str), Some("-r")) {
-        let path = std::path::Path(args.get(1));
+    match arg_r {
+        
+    }
 
-       if let Ok(std::fs::read_to_string(new)) {
 
-       } else if args.get(1).is_none {
+
+    
+
+   
+    if  matches!(args.first().map(String::as_str), Some("-r")) {
+
+
+       
+       if let Ok(std::fs::read_to_string(std::path::Path::new()))  ={
+
+       } else if args.get(1).is_none() {
            eprintln!("Error")
        }
        
@@ -1063,7 +1072,7 @@ if args.iter().any(|s| s == "|") {
     };
 
     for (i, entry) in storage.iter().enumerate().skip(start) {
-        let line = i + 1;
+        let line = i + 1;  
         println!("{line:>5}  {entry}");
     }
     }
