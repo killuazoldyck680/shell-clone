@@ -1041,6 +1041,14 @@ if args.iter().any(|s| s == "|") {
 
     match arg_r {
         
+        Some(first) => {
+            
+        }
+
+
+        None => {
+            Vec::iter(storage).Iterator::enumerate.IIterator::skip(0)
+        }
     }
 
 
