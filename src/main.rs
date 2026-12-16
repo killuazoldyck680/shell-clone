@@ -1045,9 +1045,28 @@ if args.iter().any(|s| s == "|") {
             if first.as_str() == "-r" {
                 let file_path = args.get(1);
 
-                match file_path {
+                  match file_path {
                     Some(raw_path) => {
                         raw_path.as_str();
+
+                         let path = std::path::Path::new(&raw_path);
+
+                let string_path = std::fs::read_to_string(path);
+
+                 match string_path {
+                    Ok(file_content) => {
+                       for line in file_content.lines() {
+                        if line.trim().is_empty() {
+                            storage.push(line.trim().to_owned());
+                        }
+                       }
+
+
+                    }
+                    Err(_) => {
+                        eprintln!("Error");
+                    }
+                }
                     }
 
                     None => {
@@ -1055,29 +1074,18 @@ if args.iter().any(|s| s == "|") {
                         continue;
 
                     }
-                }
 
-                let path = std::path::Path::new(raw_path);
+                    
 
-                let string_path = std::fs::read_to_string(path);
+                };
 
-                match string_path {
-                    Ok(file_content) => {
-                       let content =  file_content.lines().trim().is_empty().to_owned();
-
-                       storage.push(content);
-
-
-                    }
-                    None => {
-                        eprintln!("Error");
-                    }
-                }
+               
+               
             } else {
                 let count = first.as_str().parse::<usize>();
 
                 match count {
-                    Ok(_) => {
+                    Ok(n) => {
                         let starting_index = storage.len().saturating_sub(n);
                     }
 
