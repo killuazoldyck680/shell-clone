@@ -766,13 +766,84 @@ if args.iter().any(|s| s == "|") {
 
     match cmd_args.first() {
 
+        Some(first) => {
+            if first.as_str() == "-r" {
+                let file_path = args.get(1);
 
-        None => {
-            for (i,entry) in storage.iter().enumerate().skip(starting_index)
+                  match file_path {
+                    Some(raw_path) => {
+                        
+
+                         let path = std::path::Path::new(&raw_path);
+
+                let string_path = std::fs::read_to_string(path);
+
+                 match string_path {
+                    Ok(file_content) => {
+                       for line in file_content.lines() {
+                        if !line.trim().is_empty() {
+                            storage.push(line.trim().to_owned());
+
+                            continue;
+                        } else {
+                            continue;
+                        }
+
+                        
+                       }
+                       continue;
+
+
+                    }
+                    Err(_) => {
+                        eprintln!("Error");
+                    }
+                }
+                    }
+
+                    None => {
+                        println!("Error");
+                        continue;
+
+                    }
+
+                    
+
+                };
+
+               
+               
+            } else {
+                let count = first.as_str().parse::<usize>();
+
+                match count {
+                    Ok(n) => {
+                        let starting_index = storage.len().saturating_sub(n);
+
+                      for (i,entry) in storage.iter().enumerate().skip(starting_index)
   {
     println!("{:>5}  {entry}", i + 1)
                       }
                       
+                        
+                    }
+
+                    Err(_) => {
+                        println!("Error");
+                        continue;
+                    }
+                }
+            }
+
+
+        }
+
+
+        None => {
+            for (i,entry) in storage.iter().enumerate().skip(0)
+  {
+    println!("{:>5}  {entry}", i + 1)
+                      }
         }
     }
 }
