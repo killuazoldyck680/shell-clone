@@ -765,7 +765,15 @@ if args.iter().any(|s| s == "|") {
     }
 
     match cmd_args.first() {
-        
+
+
+        None => {
+            for (i,entry) in storage.iter().enumerate().skip(starting_index)
+  {
+    println!("{:>5}  {entry}", i + 1)
+                      }
+                      
+        }
     }
 }
                 _ => {}
