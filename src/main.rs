@@ -781,13 +781,13 @@ if args.iter().any(|s| s == "|") {
 
                     }
                     Err(_) => {
-                        eprintln!("Error");
+                        eprintln!("{out.push_str("Error\n")}");
                     }
                 }
                     }
 
                     None => {
-                        println!("Error");
+                        eprintln!("{out.push_str("Error\n")}");
                         continue;
 
                     }
@@ -807,14 +807,14 @@ if args.iter().any(|s| s == "|") {
 
                       for (i,entry) in storage.iter().enumerate().skip(starting_index)
   {
-    println!("{:>5}  {entry}", i + 1)
+    out.push_str(format!({i+1}, "{:>5}  {entry}\n"));
                       }
                       
                         
                     }
 
                     Err(_) => {
-                        println!("Error");
+                        out.push_str("Error\n");
                         continue;
                     }
                 }
