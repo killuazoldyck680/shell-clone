@@ -769,25 +769,25 @@ if args.iter().any(|s| s == "|") {
                         if !line.trim().is_empty() {
                             storage.push(line.trim().to_owned());
 
-                            continue;
+                            
                         } else {
                             
                         }
 
                         
                        }
-                       
+                       continue;
 
 
                     }
                     Err(_) => {
-                        eprintln!("{out.push_str("Error\n")}");
+                        out.push_str("Error\n");
                     }
                 }
                     }
 
                     None => {
-                        eprintln!("{out.push_str("Error\n")}");
+                        out.push_str("Error\n");
                         continue;
 
                     }
@@ -807,7 +807,7 @@ if args.iter().any(|s| s == "|") {
 
                       for (i,entry) in storage.iter().enumerate().skip(starting_index)
   {
-    out.push_str(format!({i+1}, "{:>5}  {entry}\n"));
+    out.push_str(&format!( "{:>5}  {entry}\n", {i+1}));
                       }
                       
                         
@@ -827,7 +827,8 @@ if args.iter().any(|s| s == "|") {
         None => {
             for (i,entry) in storage.iter().enumerate().skip(0)
   {
-    println!("{:>5}  {entry}", i + 1)
+    out.push_str(&format!( "{:>5}  {entry}\n", {i+1}));
+    
                       }
         }
     }
