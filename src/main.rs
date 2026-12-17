@@ -770,9 +770,7 @@ if args.iter().any(|s| s == "|") {
                             storage.push(line.trim().to_owned());
 
                             
-                        } else {
-                            
-                        }
+                        } 
 
                         
                        }
@@ -807,7 +805,7 @@ if args.iter().any(|s| s == "|") {
 
                       for (i,entry) in storage.iter().enumerate().skip(starting_index)
   {
-    out.push_str(&format!( "{:>5}  {entry}\n", {i+1}));
+    out.push_str(&format!( "{:>5}  {entry}\n", i+1));
                       }
                       
                         
@@ -827,7 +825,7 @@ if args.iter().any(|s| s == "|") {
         None => {
             for (i,entry) in storage.iter().enumerate().skip(0)
   {
-    out.push_str(&format!( "{:>5}  {entry}\n", {i+1}));
+    out.push_str(&format!( "{:>5}  {entry}\n", i+1));
     
                       }
         }
