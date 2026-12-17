@@ -764,7 +764,7 @@ if args.iter().any(|s| s == "|") {
         }
     }
 
-    if cmd_args.first() == "-r" {
+    match cmd_args.first() {
         
     }
 }
