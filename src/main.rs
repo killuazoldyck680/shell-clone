@@ -748,27 +748,12 @@ if args.iter().any(|s| s == "|") {
                 }
 
                 "history" => {
-    let start = match cmd_args.first().map(|s| s.as_str().parse::<usize>()) {
-        Some(Ok(n)) => storage.len().saturating_sub(n),
-        None => 0,
-        Some(Err(_)) => {
-            out.push_str("Error\n");
-            0 
-        }
-    };
-
-    if cmd_args.first().and_then(|s| s.as_str().parse::<usize>().ok()).is_some() || cmd_args.is_empty() {
-        for (i, entry) in storage.iter().enumerate().skip(start) {
-            let line = i + 1;
-            out.push_str(&format!("{line:>5}  {entry}\n"));
-        }
-    }
-
+    
     match cmd_args.first() {
 
         Some(first) => {
             if first.as_str() == "-r" {
-                let file_path = args.get(1);
+                let file_path = cmd_args.get(1);
 
                   match file_path {
                     Some(raw_path) => {
@@ -786,12 +771,12 @@ if args.iter().any(|s| s == "|") {
 
                             continue;
                         } else {
-                            continue;
+                            
                         }
 
                         
                        }
-                       continue;
+                       
 
 
                     }
