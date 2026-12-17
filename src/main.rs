@@ -763,6 +763,10 @@ if args.iter().any(|s| s == "|") {
             out.push_str(&format!("{line:>5}  {entry}\n"));
         }
     }
+
+    if cmd_args.first() == "-r" {
+        
+    }
 }
                 _ => {}
             }
@@ -1064,8 +1068,9 @@ if args.iter().any(|s| s == "|") {
                             continue;
                         }
 
-                        continue;
+                        
                        }
+                       continue;
 
 
                     }
@@ -1114,9 +1119,10 @@ if args.iter().any(|s| s == "|") {
 
 
         None => {
-            for storage.iter().enumerate().skip(0) {
-
-            }
+            for (i,entry) in storage.iter().enumerate().skip(0)
+  {
+    println!("{:>5}  {entry}", i + 1)
+                      }
         }
     }
 
