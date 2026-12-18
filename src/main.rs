@@ -782,6 +782,7 @@ if args.iter().any(|s| s == "|") {
                         out.push_str("Error\n");
                     }
                 }
+
                     }
 
                     None => {
@@ -796,7 +797,44 @@ if args.iter().any(|s| s == "|") {
 
                
                
-            } else {
+            } else if first.as_str() == "-w" {
+                            match file_path {
+                                 Some(raw_path) => {
+                        
+
+                         let path = std::path::Path::new(&raw_path);
+
+                       let mut contents =   storage.join("\n");
+
+                       if !storage.is_empty() {
+                        contents.push_str("\n");
+                       }
+
+                       let result =   std::fs::write(path, contents);
+
+                       match result {
+                        Ok(()) => {
+
+                        }
+
+                        Err(_) => {
+                            eprintln!("Error");
+                        }
+                       }
+
+                       continue;
+
+                            }
+
+                            None => {
+                                eprintln!("Error");
+                                continue;
+                            }
+                        }
+                        } 
+            
+            
+            else {
                 let count = first.as_str().parse::<usize>();
 
                 match count {
@@ -1128,12 +1166,12 @@ if args.iter().any(|s| s == "|") {
                         if !line.trim().is_empty() {
                             storage.push(line.trim().to_owned());
 
-                            continue;
+                            
                         } 
                         
                         
                        }
-                       
+                       continue;
 
 
                     }
@@ -1144,7 +1182,7 @@ if args.iter().any(|s| s == "|") {
                     }
 
                     None => {
-                        println!("Error");
+                        eprintln!("Error");
                         continue;
 
                     }
