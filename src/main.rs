@@ -1129,26 +1129,8 @@ if args.iter().any(|s| s == "|") {
                             storage.push(line.trim().to_owned());
 
                             continue;
-                        } else if first.as_str() == "-w" {
-                            match file_path {
-                                 Some(raw_path) => {
+                        } 
                         
-
-                         let path = std::path::Path::new(&raw_path);
-
-                            }
-
-                            None => {
-                                eprintln!("Error");
-                                continue;
-                            }
-                        }
-                        }
-                        
-                        else {
-                            continue;
-                        }
-
                         
                        }
                        continue;
@@ -1203,7 +1185,26 @@ if args.iter().any(|s| s == "|") {
             for (i,entry) in storage.iter().enumerate().skip(0)
   {
     println!("{:>5}  {entry}", i + 1)
-                      }
+                      } else if first.as_str() == "-w" {
+                            match file_path {
+                                 Some(raw_path) => {
+                        
+
+                         let path = std::path::Path::new(&raw_path);
+
+                       let contents =   storage.join("\n");
+
+                         std::fs::write(path, contents)
+
+                            }
+
+                            None => {
+                                eprintln!("Error");
+                                continue;
+                            }
+                        }
+                        }
+                        
         }
     }
 
