@@ -1109,7 +1109,7 @@ if args.iter().any(|s| s == "|") {
     match arg_r {
         
         Some(first) => {
-            if first.as_str() == "-r" {
+            if first.as_str() == "-r"  || first.as_str() == "-w"{
                 let file_path = args.get(1);
 
                   match file_path {
