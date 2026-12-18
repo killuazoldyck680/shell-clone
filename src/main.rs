@@ -780,6 +780,7 @@ if args.iter().any(|s| s == "|") {
                     }
                     Err(_) => {
                         out.push_str("Error\n");
+                        continue;
                     }
                 }
 
@@ -818,7 +819,7 @@ if args.iter().any(|s| s == "|") {
                         }
 
                         Err(_) => {
-                            eprintln!("Error");
+                            out.push_str("Error\n");
                         }
                        }
 
