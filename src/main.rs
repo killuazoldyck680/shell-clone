@@ -1131,8 +1131,18 @@ if args.iter().any(|s| s == "|") {
                             continue;
                         } else if first.as_str() == "-w" {
                             match file_path {
-                                
+                                 Some(raw_path) => {
+                        
+
+                         let path = std::path::Path::new(&raw_path);
+
                             }
+
+                            None => {
+                                eprintln!("Error");
+                                continue;
+                            }
+                        }
                         }
                         
                         else {
