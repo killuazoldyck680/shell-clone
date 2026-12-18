@@ -1133,7 +1133,7 @@ if args.iter().any(|s| s == "|") {
                         
                         
                        }
-                       continue;
+                       
 
 
                     }
@@ -1162,7 +1162,11 @@ if args.iter().any(|s| s == "|") {
 
                          let path = std::path::Path::new(&raw_path);
 
-                       let contents =   storage.join("\n");
+                       let mut contents =   storage.join("\n");
+
+                       if !storage.is_empty() {
+                        contents.push_str("\n");
+                       }
 
                        let result =   std::fs::write(path, contents);
 
@@ -1172,9 +1176,11 @@ if args.iter().any(|s| s == "|") {
                         }
 
                         Err(_) => {
-
+                            eprintln!("Error");
                         }
                        }
+
+                       continue;
 
                             }
 
