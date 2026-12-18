@@ -1194,7 +1194,7 @@ if args.iter().any(|s| s == "|") {
 
                        let contents =   storage.join("\n");
 
-                         std::fs::write(path, contents)
+                       let result =   std::fs::write(path, contents)
 
                             }
 
