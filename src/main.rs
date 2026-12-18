@@ -798,7 +798,7 @@ if args.iter().any(|s| s == "|") {
                
                
             } else if first.as_str() == "-w" {
-                            match file_path {
+                            match cmd_args.get(1) {
                                  Some(raw_path) => {
                         
 
@@ -827,8 +827,8 @@ if args.iter().any(|s| s == "|") {
                             }
 
                             None => {
-                                eprintln!("Error");
-                                continue;
+                                out.push_str("Error\n");
+                        continue;
                             }
                         }
                         } 
