@@ -1106,12 +1106,14 @@ if args.iter().any(|s| s == "|") {
 
     let arg_r = args.get(0);
 
+    let file_path = args.get(1);
+
+
     match arg_r {
         
         Some(first) => {
-            if first.as_str() == "-r"  || first.as_str() == "-w"{
-                let file_path = args.get(1);
-
+            if first.as_str() == "-r" {
+                
                   match file_path {
                     Some(raw_path) => {
                         
@@ -1127,7 +1129,13 @@ if args.iter().any(|s| s == "|") {
                             storage.push(line.trim().to_owned());
 
                             continue;
-                        } else {
+                        } else if first.as_str() == "-w" {
+                            match file_path {
+                                
+                            }
+                        }
+                        
+                        else {
                             continue;
                         }
 
