@@ -1252,12 +1252,10 @@ if args.iter().any(|s| s == "|") {
 
                              
 
-                             std::io::Write::write_all(file, b"\n");
-
-                             file.flush();
-
-                             flushed_count = storage.len();
-
+                             
+                             match file.flush() {
+                                
+                             }
                              continue;
                             }
 
