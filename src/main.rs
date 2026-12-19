@@ -1245,16 +1245,24 @@ if args.iter().any(|s| s == "|") {
                             Ok(mut file) => {
                              let start =    flushed_count.min(storage.len());
 
-                                
-                               storage[start..].iter() {
-                                let write_failed = false;
+                                let mut write_failed = false;
+                            for item in    storage[start..].iter() {
+                                std::io::Write::write_all(&mut file, buf)
                                }
 
                              
 
                              
                              match file.flush() {
-                                
+                                Ok(()) => {
+                                    flushed_count = storage.len();
+
+                                    
+                                }
+
+                                Err(_) => {
+                                    eprintln!("Error");
+                                }
                              }
                              continue;
                             }
