@@ -1239,27 +1239,8 @@ if args.iter().any(|s| s == "|") {
 
                          let path = std::path::Path::new(&raw_path);
 
-                let string_path = std::fs::read_to_string(path);
+                         let option = std::fs::OpenOptions::new().create(true).open(path);
 
-                 match string_path {
-                    Ok(file_content) => {
-                       for line in file_content.lines() {
-                        if !line.trim().is_empty() {
-                            storage.push(line.trim().to_owned());
-
-                            
-                        } 
-                        
-                        
-                       }
-                       continue;
-
-
-                    }
-                    Err(_) => {
-                        eprintln!("Error");
-                    }
-                }
                     }
 
                     None => {
