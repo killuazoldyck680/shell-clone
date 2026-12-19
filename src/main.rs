@@ -1239,15 +1239,24 @@ if args.iter().any(|s| s == "|") {
 
                          let path = std::path::Path::new(&raw_path);
 
-                         let option = std::fs::OpenOptions::new().create(true).open(path);
+                         let option = std::fs::OpenOptions::new().create(true).append(true).open(path);
 
                          match option {
-                            Ok() => {
+                            Ok(mut file) => {
+                             let slice =    storage.len().min(flushed_count);
 
+                             std::io::Write::write_all(slice, "\n");
+
+                             std::io::Write::flush;
+
+                             flushed_count = storage.len();
+
+                             continue;
                             }
 
                             Err(_) => {
                                 eprintln!("Error");
+                                continue;
                             }
                          }
 
