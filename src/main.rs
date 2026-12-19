@@ -1243,11 +1243,11 @@ if args.iter().any(|s| s == "|") {
 
                          match option {
                             Ok(mut file) => {
-                             let slice =    storage.len().min(flushed_count);
+                             let slice =    flushed_count.Ord::min(storage.len())
 
-                             std::io::Write::write_all(slice, "\n");
+                             std::io::Write::write_all(file, b"\n");
 
-                             std::io::Write::flush;
+                             file.flush();
 
                              flushed_count = storage.len();
 
