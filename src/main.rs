@@ -1251,24 +1251,25 @@ if args.iter().any(|s| s == "|") {
                                 Ok(()) => {}
 
                                 Err(_) => {
-                                    eprintln!("Error");
-                                }
+                                    write_failed = true;
+
+                                   break;                                }
                                }
 
-                              match   std::io::Write.write_all(&mut file, b"\n") {
+                              match   std::io::Write::write_all(&mut file, b"\n") {
                                 Ok(()) => {}
 
                                 Err(_) => {
                                    write_failed = true;
 
+                                   break;
+
                                 }
                               }
                                }
 
-                             
-
-                             
-                             match file.flush() {
+                             if !write_failed {
+                                match file.flush() {
                                 Ok(()) => {
                                     flushed_count = storage.len();
 
@@ -1276,9 +1277,15 @@ if args.iter().any(|s| s == "|") {
                                 }
 
                                 Err(_) => {
-                                    eprintln!("Error");
+                                    write_failed = true;
+
+                                   eprintln!("Error");
                                 }
                              }
+                             }
+
+                             
+                             
                              continue;
                             }
 
