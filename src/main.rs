@@ -1233,7 +1233,44 @@ if args.iter().any(|s| s == "|") {
                             }
                         }
                         } else if first.as_str() == "-a" {
+                            match file_path {
+                    Some(raw_path) => {
+                        
+
+                         let path = std::path::Path::new(&raw_path);
+
+                let string_path = std::fs::read_to_string(path);
+
+                 match string_path {
+                    Ok(file_content) => {
+                       for line in file_content.lines() {
+                        if !line.trim().is_empty() {
+                            storage.push(line.trim().to_owned());
+
                             
+                        } 
+                        
+                        
+                       }
+                       continue;
+
+
+                    }
+                    Err(_) => {
+                        eprintln!("Error");
+                    }
+                }
+                    }
+
+                    None => {
+                        eprintln!("Error");
+                        continue;
+
+                    }
+
+                    
+
+                };
                         } 
             
             else {
