@@ -1247,7 +1247,22 @@ if args.iter().any(|s| s == "|") {
 
                                 let mut write_failed = false;
                             for item in    storage[start..].iter() {
-                                std::io::Write::write_all(&mut file, buf)
+                               match std::io::Write::write_all(&mut file, item.as_bytes()) {
+                                Ok(()) => {}
+
+                                Err(_) => {
+                                    eprintln!("Error");
+                                }
+                               }
+
+                              match   std::io::Write.write_all(&mut file, b"\n") {
+                                Ok(()) => {}
+
+                                Err(_) => {
+                                   write_failed = true;
+
+                                }
+                              }
                                }
 
                              
