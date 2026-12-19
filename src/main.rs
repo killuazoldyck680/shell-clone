@@ -1284,6 +1284,11 @@ if args.iter().any(|s| s == "|") {
                              }
                              }
 
+
+                             if write_failed {
+                                
+                             }
+
                              
                              
                              continue;
