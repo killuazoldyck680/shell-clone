@@ -142,6 +142,10 @@ fn main() {
 
     let mut storage: Vec<String> = Vec::new();
 
+    let mut flushed_count = 0;
+
+
+
 
     loop {
         for job in job_entries.iter_mut() {
