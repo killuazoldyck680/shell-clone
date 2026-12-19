@@ -1246,9 +1246,9 @@ if args.iter().any(|s| s == "|") {
                              let start =    flushed_count.min(storage.len());
 
                                 
-                                for a in storage[start..] {
-                                    
-                                }
+                               storage[start..].iter() {
+                                let write_failed = false;
+                               }
 
                              
 
