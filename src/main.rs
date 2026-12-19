@@ -1232,6 +1232,8 @@ if args.iter().any(|s| s == "|") {
                                 continue;
                             }
                         }
+                        } else if first.as_str() == "-a" {
+                            
                         } 
             
             else {
