@@ -1241,6 +1241,16 @@ if args.iter().any(|s| s == "|") {
 
                          let option = std::fs::OpenOptions::new().create(true).open(path);
 
+                         match option {
+                            Ok() => {
+
+                            }
+
+                            Err(_) => {
+                                eprintln!("Error");
+                            }
+                         }
+
                     }
 
                     None => {
