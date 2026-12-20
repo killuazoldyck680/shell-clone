@@ -836,6 +836,8 @@ if args.iter().any(|s| s == "|") {
                         continue;
                             }
                         }
+                        } else if first.as_str() == "-a" {
+                            
                         } 
             
             
@@ -1279,14 +1281,14 @@ if args.iter().any(|s| s == "|") {
                                 Err(_) => {
                                     write_failed = true;
 
-                                   eprintln!("Error");
+                                  
                                 }
                              }
                              }
 
 
                              if write_failed {
-                                
+                                eprintln!("Error")
                              }
 
                              
