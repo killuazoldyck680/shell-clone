@@ -1,0 +1,6 @@
+﻿echo initial_command_1
+echo initial_command_2
+echo new_command
+history -a hist_test.txt
+echo after_flush
+history -a hist_test.txt

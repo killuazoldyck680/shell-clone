@@ -1261,6 +1261,7 @@ if args.iter().any(|s| s == "|") {
                     }
                     Err(_) => {
                         eprintln!("Error");
+                        continue;
                     }
                 }
                     }
