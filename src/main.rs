@@ -855,8 +855,9 @@ if args.iter().any(|s| s == "|") {
                                 Ok(()) => {}
 
                                 Err(_) => {
-                                    out.push_str("Error\n");   
-                                continue;                  }
+                                    write_failed = true;
+
+                                   break;                                }
                                }
 
                               match   std::io::Write::write_all(&mut file, b"\n") {
@@ -889,7 +890,7 @@ if args.iter().any(|s| s == "|") {
 
 
                              if write_failed {
-                                eprintln!("Error")
+                                 out.push_str("Error\n");
                              }
 
                              
