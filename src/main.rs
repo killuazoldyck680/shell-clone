@@ -837,7 +837,84 @@ if args.iter().any(|s| s == "|") {
                             }
                         }
                         } else if first.as_str() == "-a" {
-                            
+                            match cmd_args.get(1) {
+                    Some(raw_path) => {
+                        
+
+                         let path = std::path::Path::new(&raw_path);
+
+                         let option = std::fs::OpenOptions::new().create(true).append(true).open(path);
+
+                         match option {
+                            Ok(mut file) => {
+                             let start =    flushed_count.min(storage.len());
+
+                                let mut write_failed = false;
+                            for item in    storage[start..].iter() {
+                               match std::io::Write::write_all(&mut file, item.as_bytes()) {
+                                Ok(()) => {}
+
+                                Err(_) => {
+                                    write_failed = true;
+
+                                   break;                                }
+                               }
+
+                              match   std::io::Write::write_all(&mut file, b"\n") {
+                                Ok(()) => {}
+
+                                Err(_) => {
+                                   write_failed = true;
+
+                                   break;
+
+                                }
+                              }
+                               }
+
+                             if !write_failed {
+                                match file.flush() {
+                                Ok(()) => {
+                                    flushed_count = storage.len();
+
+                                    
+                                }
+
+                                Err(_) => {
+                                    write_failed = true;
+
+                                  
+                                }
+                             }
+                             }
+
+
+                             if write_failed {
+                                eprintln!("Error")
+                             }
+
+                             
+                             
+                             continue;
+                            }
+
+                            Err(_) => {
+                                eprintln!("Error");
+                                continue;
+                            }
+                         }
+
+                    }
+
+                    None => {
+                        eprintln!("Error");
+                        continue;
+
+                    }
+
+                    
+
+                };
                         } 
             
             
