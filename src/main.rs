@@ -1100,7 +1100,7 @@ if args.iter().any(|s| s == "|") {
 
                     Ok(file_path) => {
             if file_path.is_empty() {
-                continue;
+                
             }
 
              let path = std::path::Path::new(&file_path);
@@ -1134,7 +1134,7 @@ if args.iter().any(|s| s == "|") {
                 }
 
 
-                
+                break;
             }
 
             "echo" => match redirect_file {
