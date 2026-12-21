@@ -147,6 +147,8 @@ fn main() {
     match std::env::var("HIStFILE") {
 
        Err(VarError::NotPresent) => {} 
+
+       Err(VarError::NotUnicode(_) || str::is_empty(_)) => {}
     }
 
 
