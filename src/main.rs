@@ -790,6 +790,46 @@ if args.iter().any(|s| s == "|") {
                     }
                 }
                 "exit" => {
+                    match std::env::var("HISTFILE") {
+
+                    Ok(file_path) => {
+            if !file_path.is_empty() {
+                
+            }
+
+             let path = std::path::Path::new(&file_path);
+
+                
+
+                let mut contents =   storage.join("\n");
+
+                       if !storage.is_empty() {
+                        contents.push_str("\n");
+                       }
+
+                       let result =   std::fs::write(path, contents);
+
+                       match result {
+                        Ok(()) => {
+
+                        }
+
+                        Err(_) => {
+                            eprintln!("Error");
+                        }
+                       }
+
+                
+        }
+
+        Err(_) => {}
+
+
+                }
+
+
+
+
                     should_exit = true;
                     break;
                 }
