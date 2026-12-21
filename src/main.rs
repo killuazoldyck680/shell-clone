@@ -152,6 +152,10 @@ fn main() {
             if file_path.is_empty() {
                 continue;
             }
+
+             let path = std::path::Path::new(&file_path);
+
+                let string_path = std::fs::read_to_string(path);
         }
 
 
