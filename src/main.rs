@@ -146,6 +146,18 @@ fn main() {
 
     match std::env::var("HIStFILE") {
 
+        Ok(content) => {
+            for item in content.lines().trim() {
+                if content.is_empty() {
+                    continue;
+                } else {
+                    storage.push(content.to_owned());
+                }
+            
+            }
+        }
+
+
        Err(VarError::NotPresent) => {} 
 
        Err(VarError::NotUnicode(_) || str::is_empty(_)) => {}
