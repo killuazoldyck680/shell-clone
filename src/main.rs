@@ -1105,10 +1105,30 @@ if args.iter().any(|s| s == "|") {
 
              let path = std::path::Path::new(&file_path);
 
-                let hist_path = std::fs::read_to_string(path);
+                
+
+                let mut contents =   storage.join("\n");
+
+                       if !storage.is_empty() {
+                        contents.push_str("\n");
+                       }
+
+                       let result =   std::fs::write(path, contents);
+
+                       match result {
+                        Ok(()) => {
+
+                        }
+
+                        Err(_) => {
+                            eprintln!("Error");
+                        }
+                       }
 
                 
         }
+
+        Err(_) => {}
 
 
                 }
