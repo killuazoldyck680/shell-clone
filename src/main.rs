@@ -1099,7 +1099,7 @@ if args.iter().any(|s| s == "|") {
                 match std::env::var("HISTFILE") {
 
                     Ok(file_path) => {
-            if file_path.is_empty() {
+            if !file_path.is_empty() {
                 
             }
 
