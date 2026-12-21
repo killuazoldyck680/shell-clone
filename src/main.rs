@@ -146,6 +146,7 @@ fn main() {
 
     match std::env::var("HIStFILE") {
 
+       Err(VarError::NotPresent) => {} 
     }
 
 
