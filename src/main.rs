@@ -176,13 +176,15 @@ fn main() {
 
                     
                     }
-                    
+                    Err(_) => {}
                    
                 }
         }
 
 
         Err(std::env::VarError::NotPresent) => {}
+
+        Err(_) => {}
     }
 
 
@@ -1094,6 +1096,11 @@ if args.iter().any(|s| s == "|") {
 
         match command {
             "exit" => {
+                match std::env::var("HISTFILE") {
+                    
+                }
+
+
                 break;
             }
 
