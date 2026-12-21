@@ -144,16 +144,13 @@ fn main() {
 
     let mut flushed_count = 0;
 
-    match std::env::var("HIStFILE") {
 
-        Ok(content) => {
-            for item in content.lines().trim() {
-                if content.is_empty() {
-                    continue;
-                } else {
-                    storage.push(content.to_owned());
-                }
-            
+
+    match std::env::var("HISTFILE") {
+
+        Ok(file_path) => {
+            if file_path.is_empty() {
+                continue;
             }
         }
 
