@@ -155,13 +155,32 @@ fn main() {
 
              let path = std::path::Path::new(&file_path);
 
-                let string_path = std::fs::read_to_string(path);
+                let hist_path = std::fs::read_to_string(path);
+
+                match hist_path {
+                    Ok(file_content) => {
+                        Ok(file_content) => {
+                       for line in file_content.lines() {
+                        if !line.trim().is_empty() {
+                            storage.push(line.trim().to_owned());
+
+                            
+                        } 
+
+                        
+                       }
+                       
+
+
+                    }
+                    }
+
+                   
+                }
         }
 
 
-       Err(VarError::NotPresent) => {} 
-
-       Err(VarError::NotUnicode(_) || str::is_empty(_)) => {}
+        Err(std::env::VarError::NotPresent) => {}
     }
 
 
