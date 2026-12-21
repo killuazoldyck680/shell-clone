@@ -1097,11 +1097,24 @@ if args.iter().any(|s| s == "|") {
         match command {
             "exit" => {
                 match std::env::var("HISTFILE") {
-                    
+
+                    Ok(file_path) => {
+            if file_path.is_empty() {
+                continue;
+            }
+
+             let path = std::path::Path::new(&file_path);
+
+                let hist_path = std::fs::read_to_string(path);
+
+                
+        }
+
+
                 }
 
 
-                break;
+                
             }
 
             "echo" => match redirect_file {
