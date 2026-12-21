@@ -144,6 +144,10 @@ fn main() {
 
     let mut flushed_count = 0;
 
+    match std::env::var("HIStFILE") {
+
+    }
+
 
 
 
