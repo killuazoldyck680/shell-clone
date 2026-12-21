@@ -150,7 +150,7 @@ fn main() {
 
         Ok(file_path) => {
             if file_path.is_empty() {
-                continue;
+                return;
             }
 
              let path = std::path::Path::new(&file_path);
@@ -159,7 +159,7 @@ fn main() {
 
                 match hist_path {
                     Ok(file_content) => {
-                        Ok(file_content) => {
+                    
                        for line in file_content.lines() {
                         if !line.trim().is_empty() {
                             storage.push(line.trim().to_owned());
@@ -169,12 +169,14 @@ fn main() {
 
                         
                        }
-                       
+                       flushed_count = storage.len();
 
 
+                    
+
+                    
                     }
-                    }
-
+                    
                    
                 }
         }
