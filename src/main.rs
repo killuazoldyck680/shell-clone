@@ -697,7 +697,7 @@ if args.iter().any(|s| s == "|") {
         let is_last = idx + 1 == total_stages;
         let cmd_name = stage[0].as_str();
         let cmd_args = &stage[1..];
-        let is_builtin = matches!(cmd_name, "echo" | "type" | "exit" | "history");
+        let is_builtin = matches!(cmd_name, "echo" | "type" | "exit" | "history" | "declare");
 
         if !is_builtin {
             let Some(cmd_path) = resolve_executable(cmd_name, &path_env, delimiter) else {
