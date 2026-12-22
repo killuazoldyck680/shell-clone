@@ -1694,14 +1694,13 @@ if args.iter().any(|s| s == "|") {
         }
 
        for map in  store.iter() {
-        format!(println!("{map}"));
+        if print_mode {
+            if operands.is_empty() {
+                store.iter({key}, {value})
 
-        if map.get().as_str {
-
-        } else   {
-            had_error = true;
+                println!(declare <name>="<value>")
+            }
         }
-       }
     }
 
 _ => {
