@@ -1140,9 +1140,13 @@ if args.iter().any(|s| s == "|") {
 
                    
                     Ok(raw_path) => {
-                        
 
-                         let path = std::path::Path::new(&raw_path);
+                         if raw_path.trim().is_empty() {
+                           
+                            
+                        } else {
+                            
+                        let path = std::path::Path::new(&raw_path);
 
                          let option = std::fs::OpenOptions::new().create(true).append(true).open(path);
 
@@ -1206,16 +1210,18 @@ if args.iter().any(|s| s == "|") {
                          }
 
                     }
-
-                    if raw_path.trim().is_empty() {
-                           
-                            
                         }
 
+
+                   
                     Err(_) => {
                         
 
                     }
+
+                        
+
+                         
 
                     
 
