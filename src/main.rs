@@ -1,5 +1,5 @@
 use core::slice;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::env::args;
 use std::fmt::format;
 use std::io::{self, BufRead, BufReader, Write};
@@ -143,6 +143,8 @@ fn main() {
     let mut storage: Vec<String> = Vec::new();
 
     let mut flushed_count = 0;
+
+    let mut store : std::collections::BTreeMap<String, String> = BTreeMap::new();
 
 
 
@@ -1665,7 +1667,7 @@ if args.iter().any(|s| s == "|") {
     
 } 
     "declare" => {
-        
+
     }
 
 _ => {
