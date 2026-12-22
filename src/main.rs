@@ -1195,17 +1195,17 @@ if args.iter().any(|s| s == "|") {
 
 
                              if write_failed {
-                                eprintln!("Error")
+                                eprintln!("Error");
                              }
 
                              
                              
-                             continue;
+                             
                             }
 
                             Err(_) => {
                                 eprintln!("Error");
-                                continue;
+                                
                             }
                          }
 
