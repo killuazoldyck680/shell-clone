@@ -1685,12 +1685,18 @@ if args.iter().any(|s| s == "|") {
                print_mode = true;
             } else if !after_double_dash && item.starts_with('-')  {
                eprintln!("Error");
-               continue;
+                had_error = true;
             }
         }
 
        for map in  store.iter() {
         format!(println!("{map}"));
+
+        if map.get().as_str {
+
+        } else   {
+            had_error = true;
+        }
        }
     }
 
