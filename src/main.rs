@@ -1663,7 +1663,12 @@ if args.iter().any(|s| s == "|") {
 
    
     
-}            _ => {
+} 
+    "declare" => {
+        
+    }
+
+_ => {
                
                 let path = std::env::var("PATH").unwrap_or_default();
                 let delimiter = if cfg!(windows) { ';' } else { ':' };
