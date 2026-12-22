@@ -1139,7 +1139,7 @@ if args.iter().any(|s| s == "|") {
                 match std::env::var("HISTFILE") {
 
                    
-                    Some(raw_path) => {
+                    Ok(raw_path) => {
                         
 
                          let path = std::path::Path::new(&raw_path);
