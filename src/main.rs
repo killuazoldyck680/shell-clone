@@ -1688,6 +1688,10 @@ if args.iter().any(|s| s == "|") {
                continue;
             }
         }
+
+       for map in  store.iter() {
+        format!(println!("{map}"));
+       }
     }
 
 _ => {
