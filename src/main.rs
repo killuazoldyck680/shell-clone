@@ -1093,7 +1093,7 @@ if args.iter().any(|s| s == "|") {
 }
 
 "declare" => {
-    
+
 }
                 _ => {}
             }
@@ -1671,7 +1671,9 @@ if args.iter().any(|s| s == "|") {
     
 } 
     "declare" => {
+        let mut print_mode =false;
 
+        let mut after_double_dash = false;
     }
 
 _ => {
