@@ -1674,6 +1674,13 @@ if args.iter().any(|s| s == "|") {
         let mut print_mode =false;
 
         let mut after_double_dash = false;
+
+        
+        for item in args.iter() {
+            if !after_double_dash && item == "--" {
+                after_double_dash = true;
+            }
+        }
     }
 
 _ => {
