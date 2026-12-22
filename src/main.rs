@@ -1679,6 +1679,10 @@ if args.iter().any(|s| s == "|") {
         for item in args.iter() {
             if !after_double_dash && item == "--" {
                 after_double_dash = true;
+            } else if !after_double_dash && item == "-p" {
+               print_mode = true 
+            } else if !after_double_dash && item.starts_with('-')  {
+               eprintln!("Error");
             }
         }
     }
