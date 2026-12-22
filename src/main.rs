@@ -1138,40 +1138,85 @@ if args.iter().any(|s| s == "|") {
             "exit" => {
                 match std::env::var("HISTFILE") {
 
-                    Ok(file_path) => {
-            if !file_path.is_empty() {
+                   
+                    Some(raw_path) => {
+                        
+
+                         let path = std::path::Path::new(&raw_path);
+
+                         let option = std::fs::OpenOptions::new().create(true).append(true).open(path);
+
+                         match option {
+                            Ok(mut file) => {
+                             let start =    flushed_count.min(storage.len());
+
+                                let mut write_failed = false;
+                            for item in    storage[start..].iter() {
+                               match std::io::Write::write_all(&mut file, item.as_bytes()) {
+                                Ok(()) => {}
+
+                                Err(_) => {
+                                    write_failed = true;
+
+                                   break;                                }
+                               }
+
+                              match   std::io::Write::write_all(&mut file, b"\n") {
+                                Ok(()) => {}
+
+                                Err(_) => {
+                                   write_failed = true;
+
+                                   break;
+
+                                }
+                              }
+                               }
+
+                             if !write_failed {
+                                match file.flush() {
+                                Ok(()) => {
+                                    flushed_count = storage.len();
+
+                                    
+                                }
+
+                                Err(_) => {
+                                    write_failed = true;
+
+                                  
+                                }
+                             }
+                             }
+
+
+                             if write_failed {
+                                eprintln!("Error")
+                             }
+
+                             
+                             
+                             continue;
+                            }
+
+                            Err(_) => {
+                                eprintln!("Error");
+                                continue;
+                            }
+                         }
+
+                    }
+
+                    None => {
+                        eprintln!("Error");
+                        continue;
+
+                    }
+
+                    
+
+                };
                 
-            }
-
-             let path = std::path::Path::new(&file_path);
-
-                
-
-                let mut contents =   storage.join("\n");
-
-                       if !storage.is_empty() {
-                        contents.push_str("\n");
-                       }
-
-                       let result =   std::fs::write(path, contents);
-
-                       match result {
-                        Ok(()) => {
-
-                        }
-
-                        Err(_) => {
-                            eprintln!("Error");
-                        }
-                       }
-
-                
-        }
-
-        Err(_) => {}
-
-
-                }
 
 
                 break;
