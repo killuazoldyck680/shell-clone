@@ -792,41 +792,94 @@ if args.iter().any(|s| s == "|") {
                 "exit" => {
                     match std::env::var("HISTFILE") {
 
-                    Ok(file_path) => {
-            if !file_path.is_empty() {
-                
-            }
+                   
+                    Ok(raw_path) => {
 
-             let path = std::path::Path::new(&file_path);
+                         if raw_path.trim().is_empty() {
+                           
+                            
+                        } else {
+                            
+                        let path = std::path::Path::new(&raw_path);
 
-                
+                         let option = std::fs::OpenOptions::new().create(true).append(true).open(path);
 
-                let mut contents =   storage.join("\n");
+                         match option {
+                            Ok(mut file) => {
+                             let start =    flushed_count.min(storage.len());
 
-                       if !storage.is_empty() {
-                        contents.push_str("\n");
-                       }
+                                let mut write_failed = false;
+                            for item in    storage[start..].iter() {
+                               match std::io::Write::write_all(&mut file, item.as_bytes()) {
+                                Ok(()) => {}
 
-                       let result =   std::fs::write(path, contents);
+                                Err(_) => {
+                                    write_failed = true;
 
-                       match result {
-                        Ok(()) => {
+                                   break;                                }
+                               }
 
+                              match   std::io::Write::write_all(&mut file, b"\n") {
+                                Ok(()) => {}
+
+                                Err(_) => {
+                                   write_failed = true;
+
+                                   break;
+
+                                }
+                              }
+                               }
+
+                             if !write_failed {
+                                match file.flush() {
+                                Ok(()) => {
+                                    flushed_count = storage.len();
+
+                                    
+                                }
+
+                                Err(_) => {
+                                    write_failed = true;
+
+                                  
+                                }
+                             }
+                             }
+
+
+                             if write_failed {
+                                eprintln!("Error");
+                             }
+
+                             
+                             
+                             
+                            }
+
+                            Err(_) => {
+                                eprintln!("Error");
+                                
+                            }
+                         }
+
+                    }
                         }
 
-                        Err(_) => {
-                            eprintln!("Error");
-                        }
-                       }
 
-                
-        }
+                   
+                    Err(_) => {
+                        
 
-        Err(_) => {}
+                    }
 
+                        
 
-                }
+                         
 
+                    
+
+                };
 
 
 
@@ -1244,7 +1297,7 @@ if args.iter().any(|s| s == "|") {
             "type" => {
                 if let Some(target) = args.first() {
                     match target.as_str() {
-                        "echo" | "type" | "exit" | "pwd" | "cd" | "complete" | "jobs" | "history" => {
+                        "echo" | "type" | "exit" | "pwd" | "cd" | "complete" | "jobs" | "history" | "declare" => {
                             println!("{} is a shell builtin", target);
                         }
                         _ => {
