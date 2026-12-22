@@ -1677,6 +1677,8 @@ if args.iter().any(|s| s == "|") {
 
         let mut had_error = false;
 
+        let operands: Vec<&str> = Vec::new();
+
         
         for item in args.iter() {
             if !after_double_dash && item == "--" {
@@ -1686,6 +1688,8 @@ if args.iter().any(|s| s == "|") {
             } else if !after_double_dash && item.starts_with('-')  {
                eprintln!("Error");
                 had_error = true;
+            } else {
+
             }
         }
 
