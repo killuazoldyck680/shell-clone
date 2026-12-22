@@ -1207,9 +1207,13 @@ if args.iter().any(|s| s == "|") {
 
                     }
 
+                    if raw_path.trim().is_empty() {
+                           
+                            
+                        }
+
                     Err(_) => {
-                        eprintln!("Error");
-                        continue;
+                        
 
                     }
 
