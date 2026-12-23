@@ -1699,9 +1699,14 @@ if args.iter().any(|s| s == "|") {
                 store.iter({key}, {value})
 
                 println!(declare <name>="<value>")
+            } else {
+                match store.get(key) {
+                    
+                }
             }
         }
     }
+}
 
 _ => {
                
