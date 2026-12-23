@@ -1698,10 +1698,14 @@ if args.iter().any(|s| s == "|") {
             if operands.is_empty() {
                 store.iter({key}, {value})
 
-                println!(declare <name>="<value>")
+                println!(declare {name}="{value}");
             } else {
                 match store.get(key) {
-                    
+                   Some(val) => {
+                    println!(declare {name}="{value}");
+
+                    had_error = true;
+                   } 
                 }
             }
         }
