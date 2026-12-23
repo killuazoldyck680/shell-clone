@@ -1677,7 +1677,7 @@ if args.iter().any(|s| s == "|") {
 
         let mut had_error = false;
 
-        let operands: Vec<&str> = Vec::new();
+        let mut operands: Vec<&str> = Vec::new();
 
         
         for item in args.iter() {
@@ -1689,7 +1689,7 @@ if args.iter().any(|s| s == "|") {
                eprintln!("Error");
                 had_error = true;
             } else {
-
+                operands.push(item.as_str());
             }
         }
 
@@ -1732,6 +1732,8 @@ if args.iter().any(|s| s == "|") {
             }
         }
     }
+
+    continue;
 }
 
 _ => {
