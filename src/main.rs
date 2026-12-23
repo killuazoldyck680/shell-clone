@@ -1693,7 +1693,7 @@ if args.iter().any(|s| s == "|") {
             }
         }
 
-       for map in  store.iter() {
+       if ! had_error {
         if print_mode {
             if operands.is_empty() {
                 store.iter({key}, {value})
@@ -1732,6 +1732,7 @@ if args.iter().any(|s| s == "|") {
             }
         }
     }
+    
 
     continue;
 }
