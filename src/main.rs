@@ -1716,8 +1716,19 @@ if args.iter().any(|s| s == "|") {
             }
         } else  {
             for operand in operands {
-                operand.split_once('=');
-                
+               match operand.split_once('=') {
+                Some((name, val)) => {
+                    if !name.is_empty() {
+                        store.insert(name, value)
+                    }
+                }
+
+                None => {
+                    eprintln!("Error");
+                    had_error = true;
+                }
+               }
+
             }
         }
     }
