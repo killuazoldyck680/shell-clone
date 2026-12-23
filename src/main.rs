@@ -1706,7 +1706,18 @@ if args.iter().any(|s| s == "|") {
 
                     had_error = true;
                    } 
+
+                   None => {
+                    eprintln!("Error");
+                    had_error = true;
+
+                   }
                 }
+            }
+        } else  {
+            for operand in operands {
+                operand.split_once('=');
+                
             }
         }
     }
