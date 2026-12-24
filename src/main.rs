@@ -1696,9 +1696,11 @@ if args.iter().any(|s| s == "|") {
        if ! had_error {
         if print_mode {
             if operands.is_empty() {
-                store.iter({key}, {value})
 
-                println!(declare {name}="{value}");
+                for (key, value) in store.iter() {
+                    println!(format!(declare {name}="{value}"));
+                }
+                
             } else {
                 match store.get(key) {
                    Some(val) => {
