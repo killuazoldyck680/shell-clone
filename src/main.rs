@@ -1093,7 +1093,74 @@ if args.iter().any(|s| s == "|") {
 }
 
 "declare" => {
+    let mut print_mode = false;
 
+        let mut after_double_dash = false;
+
+        let mut had_error = false;
+
+        let mut operands: Vec<&str> = Vec::new();
+
+        
+        for item in cmd_args.get(1..) {
+            if !after_double_dash && item == "--" {
+                after_double_dash = true;
+            } else if !after_double_dash && item == "-p" {
+               print_mode = true;
+            } else if !after_double_dash && item.starts_with('-')  {
+               eprintln!("Error");
+                had_error = true;
+                break;
+            } else {
+                operands.push(item.as_str());
+            }
+        }
+
+       if ! had_error {
+        if print_mode {
+            if operands.is_empty() {
+
+                for (key, value) in store.iter() {
+                    println!("declare {key}={value}");
+                }
+                
+            } else {
+                for name in &operands {
+                match store.get(*name) {
+                   Some(val) => {
+                    println!("declare {name}={val}");
+                    
+                   } 
+
+                   None => {
+                    eprintln!("Error");
+                    had_error = true;
+
+                   }
+                }
+            }
+            }
+        } else  {
+            for operand in operands {
+               match operand.split_once('=') {
+                Some((name, val)) => {
+                    if !name.is_empty() {
+                        store.insert(name.to_owned(), val.to_owned());
+                    }
+                }
+
+                None => {
+                    eprintln!("Error");
+                    had_error = true;
+                }
+               }
+
+            }
+        }
+    }
+    
+
+    continue;
 }
                 _ => {}
             }
