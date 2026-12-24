@@ -1108,7 +1108,7 @@ if args.iter().any(|s| s == "|") {
             } else if !after_double_dash && item == "-p" {
                print_mode = true;
             } else if !after_double_dash && item.starts_with('-')  {
-               eprintln!("Error");
+               out.push_str("Error\n");
                 had_error = true;
                 break;
             } else {
