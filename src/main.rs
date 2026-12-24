@@ -1688,6 +1688,7 @@ if args.iter().any(|s| s == "|") {
             } else if !after_double_dash && item.starts_with('-')  {
                eprintln!("Error");
                 had_error = true;
+                break;
             } else {
                 operands.push(item.as_str());
             }
@@ -1698,15 +1699,14 @@ if args.iter().any(|s| s == "|") {
             if operands.is_empty() {
 
                 for (key, value) in store.iter() {
-                    println!(format!(declare {name}="{value}"));
+                    println!("declare {key}={value}");
                 }
                 
             } else {
-                for &operands in operands {
+                for name in &operands {
                 match store.get(key) {
                    Some(val) => {
-                    println!(declare {name}="{value}");
-
+                    println!("declare {name}={val}");
                     had_error = true;
                    } 
 
@@ -1719,11 +1719,11 @@ if args.iter().any(|s| s == "|") {
             }
             }
         } else  {
-            for &operands in operands {
+            for &operand in &operands {
                match operand.split_once('=') {
                 Some((name, val)) => {
                     if !name.is_empty() {
-                        store.insert(name.to_owned(), val.to_owned())
+                        store.insert(name.to_owned(), val.to_owned());
                     }
                 }
 
