@@ -1704,10 +1704,10 @@ if args.iter().any(|s| s == "|") {
                 
             } else {
                 for name in &operands {
-                match store.get(key) {
+                match store.get(*name) {
                    Some(val) => {
                     println!("declare {name}={val}");
-                    had_error = true;
+                    
                    } 
 
                    None => {
@@ -1719,7 +1719,7 @@ if args.iter().any(|s| s == "|") {
             }
             }
         } else  {
-            for &operand in &operands {
+            for operand in operands {
                match operand.split_once('=') {
                 Some((name, val)) => {
                     if !name.is_empty() {
