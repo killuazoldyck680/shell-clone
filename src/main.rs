@@ -1102,7 +1102,7 @@ if args.iter().any(|s| s == "|") {
         let mut operands: Vec<&str> = Vec::new();
 
         
-        for item in cmd_args.get(1..).unwrap() {
+        for item in cmd_args.get(1..).unwrap_or(&[]) {
             if !after_double_dash && item == "--" {
                 after_double_dash = true;
             } else if !after_double_dash && item == "-p" {
@@ -1128,7 +1128,7 @@ if args.iter().any(|s| s == "|") {
                 for name in &operands {
                 match store.get(*name) {
                    Some(val) => {
-                    out.push_str(&format!("declare {name}={val}\n"))
+                    out.push_str(&format!("declare {name}={val}\n"));
                     
                    } 
 
