@@ -1121,14 +1121,14 @@ if args.iter().any(|s| s == "|") {
             if operands.is_empty() {
 
                 for (key, value) in store.iter() {
-                    out.push_str(&format!("declare {key}={value}\n"));
+                    out.push_str(&format!("declare -- {key}=\"{value}\" \n"));
                 }
                 
             } else {
                 for name in &operands {
                 match store.get(*name) {
                    Some(val) => {
-                    out.push_str(&format!("declare {name}={val}\n"));
+                    out.push_str(&format!("declare--{name}=\"{val}\"\n"));
                     
                    } 
 
@@ -1765,15 +1765,17 @@ if args.iter().any(|s| s == "|") {
         if print_mode {
             if operands.is_empty() {
 
-                for (key, value) in store.iter() {
-                    println!("declare --{key}="{value}\" ");
+                
+                    for (key, value) in store.iter() {
+                    println!("declare --{key}=\"{value}\" ");
                 }
+                
                 
             } else {
                 for name in &operands {
                 match store.get(*name) {
                    Some(val) => {
-                    println!("declare {name}={val}");
+                    println!("declare {name}=\"{val}\" ");
                     
                    } 
 
