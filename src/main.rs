@@ -1133,7 +1133,7 @@ if args.iter().any(|s| s == "|") {
                    } 
 
                    None => {
-                    out.push_str("Error\n");
+                    out.push_str(&format!("declare: {name}: not found\n"));
                     had_error = true;
 
                    }
