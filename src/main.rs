@@ -1778,7 +1778,7 @@ if args.iter().any(|s| s == "|") {
                    } 
 
                    None => {
-                    eprintln!("Error");
+                    eprintln!("declare: {name}: not found");
                     had_error = true;
 
                    }
