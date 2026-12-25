@@ -1766,7 +1766,7 @@ if args.iter().any(|s| s == "|") {
             if operands.is_empty() {
 
                 for (key, value) in store.iter() {
-                    println!("declare {key}={value}");
+                    println!("declare --{key}="{value}\" ");
                 }
                 
             } else {
