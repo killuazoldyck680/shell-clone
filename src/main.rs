@@ -1767,7 +1767,7 @@ if args.iter().any(|s| s == "|") {
 
                 
                     for (key, value) in store.iter() {
-                    println!("declare --{key}=\"{value}\" ");
+                    println!("declare -- {key}=\"{value}\"");
                 }
                 
                 
@@ -1775,7 +1775,7 @@ if args.iter().any(|s| s == "|") {
                 for name in &operands {
                 match store.get(*name) {
                    Some(val) => {
-                    println!("declare {name}=\"{val}\" ");
+                    println!("declare -- {name}=\"{val}\"");
                     
                    } 
 
