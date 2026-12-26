@@ -121,6 +121,10 @@ fn resolve_executable(name: &str, path_env: &str, delimiter: char) -> Option<Str
     None
 }
 
+fn empty_names() {
+    
+}
+
 fn main() {
     let mut last_tab_input: Option<String> = None;
 
