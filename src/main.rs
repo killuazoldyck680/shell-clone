@@ -121,8 +121,10 @@ fn resolve_executable(name: &str, path_env: &str, delimiter: char) -> Option<Str
     None
 }
 
-fn empty_names() {
-    
+fn empty_names(name: &str) {
+    if name.is_empty() {
+        
+    }
 }
 
 fn main() {
