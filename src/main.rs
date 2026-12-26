@@ -1140,7 +1140,7 @@ if args.iter().any(|s| s == "|") {
                 for name in &operands {
                 match store.get(*name) {
                    Some(val) => {
-                    out.push_str(&format!("declare--{name}=\"{val}\"\n"));
+                    out.push_str(&format!("declare -- {name}=\"{val}\"\n"));
                     
                    } 
 
@@ -1158,7 +1158,10 @@ if args.iter().any(|s| s == "|") {
                 Some((name, val)) => {
                     if is_valid_ident(name) {
                         store.insert(name.to_owned(), val.to_owned());
-                    } 
+                    } else {
+                        out.push_str(&format!("declare: `{operand}`: not a valid identifier\n"));
+had_error = true;
+                    }
                 }
 
                 None => {
