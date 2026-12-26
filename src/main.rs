@@ -123,9 +123,13 @@ fn resolve_executable(name: &str, path_env: &str, delimiter: char) -> Option<Str
 
 fn is_valid_ident(name: &str) -> bool {
     if !name.is_empty() {
-      name.chars().next().is_some_and();
+      if name.chars().next().is_some_and(|c| c.is_ascii_alphabetic()) && 
 
-       name.chars().skip(1).all()
+       name.chars().skip(1).all(|a| a.is_ascii_alphanumeric()) {
+
+       }
+    } else {
+        false
     }
 }
 
