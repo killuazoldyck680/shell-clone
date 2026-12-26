@@ -1156,9 +1156,9 @@ if args.iter().any(|s| s == "|") {
             for operand in operands {
                match operand.split_once('=') {
                 Some((name, val)) => {
-                    if !name.is_empty() {
+                    if is_valid_ident(name) {
                         store.insert(name.to_owned(), val.to_owned());
-                    }
+                    } 
                 }
 
                 None => {
