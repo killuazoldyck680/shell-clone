@@ -1807,7 +1807,8 @@ if args.iter().any(|s| s == "|") {
                         if is_valid_ident(name) {
                             store.insert(name.to_owned(), val.to_owned());
                         } else {
-                            eprintln!("declare: not a valid identifier");
+                            eprintln!("declare: `{operand}`: not a valid identifier");
+                            had_error = true;
                         }
 
                         
