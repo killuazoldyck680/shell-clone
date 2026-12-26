@@ -123,11 +123,11 @@ fn resolve_executable(name: &str, path_env: &str, delimiter: char) -> Option<Str
 
 fn is_valid_ident(name: &str) -> bool {
     if !name.is_empty() {
-      if name.chars().next().is_some_and(|c| c.is_ascii_alphabetic() || c == '_') && 
+       name.chars().next().is_some_and(|c| c.is_ascii_alphabetic() || c == '_') && 
 
-       name.chars().skip(1).all(|a| a.is_ascii_alphanumeric() || a=='_') {
+       name.chars().skip(1).all(|a| a.is_ascii_alphanumeric() || a=='_') 
 
-       }
+       
     } else {
         false
     }
@@ -1804,7 +1804,11 @@ if args.iter().any(|s| s == "|") {
                match operand.split_once('=') {
                 Some((name, val)) => {
                     if !name.is_empty() {
-                        store.insert(name.to_owned(), val.to_owned());
+                        if is_valid_ident(name) {
+                            store.insert(name.to_owned(), val.to_owned());
+                        }
+
+                        
                     }
                 }
 
