@@ -121,9 +121,11 @@ fn resolve_executable(name: &str, path_env: &str, delimiter: char) -> Option<Str
     None
 }
 
-fn empty_names(name: &str) {
-    if name.is_empty() {
-        
+fn is_valid_ident(name: &str) -> bool {
+    if !name.is_empty() {
+      name.chars().next().is_some_and();
+
+       name.chars().skip(1).all()
     }
 }
 
