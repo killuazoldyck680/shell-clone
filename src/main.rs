@@ -1133,7 +1133,7 @@ if args.iter().any(|s| s == "|") {
             if operands.is_empty() {
 
                 for (key, value) in store.iter() {
-                    out.push_str(&format!("declare -- {key}=\"{value}\" \n"));
+                    out.push_str(&format!("declare -- {key}=\"{value}\"\n"));
                 }
                 
             } else {
@@ -1153,7 +1153,7 @@ if args.iter().any(|s| s == "|") {
             }
             }
         } else  {
-            for operand in operands {
+            for operand in &operands {
                match operand.split_once('=') {
                 Some((name, val)) => {
                     if is_valid_ident(name) {
@@ -1810,8 +1810,9 @@ had_error = true;
                         if is_valid_ident(name) {
                             store.insert(name.to_owned(), val.to_owned());
                         } else {
-                            eprintln!("declare: `{operand}`: not a valid identifier");
-                            had_error = true;
+                            eprintln!("declare: `{operand}': not a valid identifier");
+had_error = true;
+
                         }
 
                         
