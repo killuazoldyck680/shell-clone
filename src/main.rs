@@ -133,6 +133,10 @@ fn is_valid_ident(name: &str) -> bool {
     }
 }
 
+fn word_level() {
+    
+}
+
 fn main() {
     let mut last_tab_input: Option<String> = None;
 
