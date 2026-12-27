@@ -1,0 +1,14 @@
+type declare
+type history
+declare 23=x
+declare _FOO=bar
+declare -p _FOO
+declare -- -p=ok
+declare -z
+echo hi | declare _A=1
+declare -p _A
+echo test | declare -p MISSING_VAR
+echo test | declare -- -p=ok
+echo test | declare -z
+history
+history -a test_hist.txt

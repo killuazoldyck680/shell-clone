@@ -928,13 +928,13 @@ if args.iter().any(|s| s == "|") {
 
                         
                        }
-                       continue;
+                       
 
 
                     }
                     Err(_) => {
                         out.push_str("Error\n");
-                        continue;
+                        
                     }
                 }
 
@@ -942,7 +942,7 @@ if args.iter().any(|s| s == "|") {
 
                     None => {
                         out.push_str("Error\n");
-                        continue;
+                        
 
                     }
 
@@ -977,13 +977,13 @@ if args.iter().any(|s| s == "|") {
                         }
                        }
 
-                       continue;
+                       
 
                             }
 
                             None => {
                                 out.push_str("Error\n");
-                        continue;
+                        
                             }
                         }
                         } else if first.as_str() == "-a" {
@@ -1045,12 +1045,12 @@ if args.iter().any(|s| s == "|") {
 
                              
                              
-                             continue;
+                             
                             }
 
                             Err(_) => {
                                  out.push_str("Error\n");
-                                continue;
+                                
                             }
                          }
 
@@ -1058,7 +1058,7 @@ if args.iter().any(|s| s == "|") {
 
                     None => {
                          out.push_str("Error\n");
-                        continue;
+                        
 
                     }
 
@@ -1085,7 +1085,7 @@ if args.iter().any(|s| s == "|") {
 
                     Err(_) => {
                         out.push_str("Error\n");
-                        continue;
+                        
                     }
                 }
             }
