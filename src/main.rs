@@ -139,16 +139,19 @@ fn word_level(word: &str) {
 
     let mut out = String::new();
 
+    let mut i = 0;
 
-    if !name.is_empty() {
-       name.chars().next().is_some_and(|c| c.is_ascii_alphabetic() || c == '_') && 
+while i < word.len() {
+    
+    let lookup = &word[i..].next().len_utf8();
 
-       name.chars().skip(1).all(|a| a.is_ascii_alphanumeric() || a=='_') 
+    if lookup == '$' {
 
-       
-    } else {
-        false
     }
+     
+      
+       
+    } 
 
 }
 
