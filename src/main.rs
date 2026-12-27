@@ -135,10 +135,8 @@ fn is_valid_ident(name: &str) -> bool {
 
 fn word_level(word: &str) {
 
-    let result = Vec::new();
-    let indices = name.char_indices('$');
+    let store: &std::collections::BTreeMap<String, String> = BTreeMap::new();
 
-    result.push(indices);
 
     if !name.is_empty() {
        name.chars().next().is_some_and(|c| c.is_ascii_alphabetic() || c == '_') && 
