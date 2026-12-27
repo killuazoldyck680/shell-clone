@@ -137,6 +137,8 @@ fn word_level(word: &str) {
 
     let store: &std::collections::BTreeMap<String, String> = BTreeMap::new();
 
+    let mut out = String::new();
+
 
     if !name.is_empty() {
        name.chars().next().is_some_and(|c| c.is_ascii_alphabetic() || c == '_') && 
