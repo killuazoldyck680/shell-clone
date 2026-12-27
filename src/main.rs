@@ -144,8 +144,12 @@ fn word_level(word: &str, store: &std::collections::BTreeMap<String, String>) ->
 while i < word.len() {
     
     let ch = word[i..].chars().next().unwrap();
-    if lookup == '$' {
+    if ch == '$' {
 
+    } else {
+        out.push(ch);
+
+        i += ch.len_utf8();
     }
      
       
