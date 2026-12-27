@@ -792,7 +792,7 @@ if args.iter().any(|s| s == "|") {
                 }
                 "type" => {
                     for arg in cmd_args {
-                        if matches!(arg.as_str(), "echo" | "type" | "exit") {
+                        if matches!(arg.as_str(), "echo" | "type" | "exit" | "history" | "declare") {
                             out.push_str(&format!("{arg} is a shell builtin\n"));
                         } else if let Some(resolved) =
                             resolve_executable(arg, &path_env, delimiter)
