@@ -133,9 +133,9 @@ fn is_valid_ident(name: &str) -> bool {
     }
 }
 
-fn word_level(word: &str) {
+fn word_level(word: &str, store: &std::collections::BTreeMap<String, String>) -> String {
 
-    let store: &std::collections::BTreeMap<String, String> = BTreeMap::new();
+     
 
     let mut out = String::new();
 
@@ -143,8 +143,7 @@ fn word_level(word: &str) {
 
 while i < word.len() {
     
-    let lookup = &word[i..].next().len_utf8();
-
+    let ch = word[i..].chars().next().unwrap();
     if lookup == '$' {
 
     }
