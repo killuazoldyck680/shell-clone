@@ -133,12 +133,22 @@ fn is_valid_ident(name: &str) -> bool {
     }
 }
 
-fn word_level(name: &str) {
+fn word_level(word: &str) {
 
     let result = Vec::new();
     let indices = name.char_indices('$');
 
     result.push(indices);
+
+    if !name.is_empty() {
+       name.chars().next().is_some_and(|c| c.is_ascii_alphabetic() || c == '_') && 
+
+       name.chars().skip(1).all(|a| a.is_ascii_alphanumeric() || a=='_') 
+
+       
+    } else {
+        false
+    }
 
 }
 
