@@ -1114,7 +1114,7 @@ if args.iter().any(|s| s == "|") {
         let mut operands: Vec<&str> = Vec::new();
 
         
-        for item in cmd_args.get(1..).unwrap_or(&[]) {
+        for item in cmd_args {
             if !after_double_dash && item == "--" {
                 after_double_dash = true;
             } else if !after_double_dash && item == "-p" {
