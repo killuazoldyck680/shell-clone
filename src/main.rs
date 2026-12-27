@@ -133,8 +133,13 @@ fn is_valid_ident(name: &str) -> bool {
     }
 }
 
-fn word_level() {
-    
+fn word_level(name: &str) {
+
+    let result = Vec::new();
+    let indices = name.char_indices('$');
+
+    result.push(indices);
+
 }
 
 fn main() {
