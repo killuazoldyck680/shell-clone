@@ -145,7 +145,7 @@ while i < word.len() {
     
     let ch = word[i..].chars().next().unwrap();
     if ch == '$' {
-
+        let start = i + ch.len_utf8();
     } else {
         out.push(ch);
 
