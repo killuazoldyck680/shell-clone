@@ -176,7 +176,7 @@ while i < word.len() {
 
                 }
                  
-
+                let var_name = &word[start..end];
                 match store.get(var_name) {
                     Some(val) => {
                         out.push_str(val);
