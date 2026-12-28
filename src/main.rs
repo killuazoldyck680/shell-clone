@@ -162,10 +162,18 @@ while i < word.len() {
                     i=start;
                 }
                 
-                while c.is_ascii_alphanumeric() || c == '_' {
-                    end = idx + c.len_utf8()
-                }
+                for idx in word[end..].char_indices() {
+                    let base = end;
 
+                    if c.is_ascii_alphanumeric() || c == '_' {
+                        end = base + idx + c.len_utf8();
+                    } else {
+                        break;
+                    }
+
+
+
+                }
                 let var_name = &word[start..end];
 
                 match store.get(var_name) {
