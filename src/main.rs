@@ -1360,6 +1360,10 @@ had_error = true;
                 }
             }
         }
+
+        let expanded_args: Vec<String>  = Vec::new();
+
+
         let command = args[0].as_str();
         let args = &args[1..];
 
