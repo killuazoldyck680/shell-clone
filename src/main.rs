@@ -171,18 +171,7 @@ while i < word.len() {
 
                 }
 
-
-
-
-
-                } else {
-                    out.push('$');
-                    i=start;
-                }
-                
-                 
-                 
-                let var_name = &word[start..end];
+                 let var_name = &word[start..end];
                 match store.get(var_name) {
                     Some(val) => {
                         out.push_str(val);
@@ -196,6 +185,19 @@ while i < word.len() {
                 }
 
                 i = end;
+
+
+
+
+
+                } else {
+                    out.push('$');
+                    i=start;
+                }
+                
+                 
+                 
+               
 
 
             }
