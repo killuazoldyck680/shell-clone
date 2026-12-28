@@ -162,8 +162,9 @@ while i < word.len() {
                     i=start;
                 }
                 
-                for idx in word[end..].char_indices() {
-                    let base = end;
+                 let base = end;
+                for (idx,c) in word[end..].char_indices() {
+                   
 
                     if c.is_ascii_alphanumeric() || c == '_' {
                         end = base + idx + c.len_utf8();
@@ -174,15 +175,7 @@ while i < word.len() {
 
 
                 }
-                 match &word[start..end].chars().next() {
-                   Some() => {}
-
-                   None => {
-                    out.push('$');
-
-                    i = start;
-                   } 
-                }
+                 
 
                 match store.get(var_name) {
                     Some(val) => {
@@ -199,6 +192,11 @@ while i < word.len() {
                 i = end;
 
 
+            }
+
+            None => {
+                out.push('$');
+                i = start;
             }
         }
     } else {
