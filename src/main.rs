@@ -157,6 +157,9 @@ while i < word.len() {
 
                 end += first.len_utf8();
 
+                } else {
+                    out.push('$');
+                    i=start;
                 }
                 
                 while c.is_ascii_alphanumeric() || c == '_' {
