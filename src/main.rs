@@ -796,11 +796,11 @@ if args.iter().any(|s| s == "|") {
         let total_stages = stages.len();
         let is_last = idx + 1 == total_stages;
 
-        let expanded_stage: Vec<String> = stages.iter().map(|word| word_level(word, &store)).collect();
+        let expanded_stage: Vec<String> = stage.iter().map(|word| word_level(word, &store)).collect();
 
 
-        let cmd_name = stage[0].as_str();
-        let cmd_args = &stage[1..];
+        let cmd_name = expanded_stage[0].as_str();
+        let cmd_args = &expanded_stage[1..];
         let is_builtin = matches!(cmd_name, "echo" | "type" | "exit" | "history" | "declare");
 
         if !is_builtin {
