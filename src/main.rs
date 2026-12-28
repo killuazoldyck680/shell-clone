@@ -157,12 +157,7 @@ while i < word.len() {
 
                 end += first.len_utf8();
 
-                } else {
-                    out.push('$');
-                    i=start;
-                }
-                
-                 let base = end;
+                let base = end;
                 for (idx,c) in word[end..].char_indices() {
                    
 
@@ -175,6 +170,17 @@ while i < word.len() {
 
 
                 }
+
+
+
+
+
+                } else {
+                    out.push('$');
+                    i=start;
+                }
+                
+                 
                  
                 let var_name = &word[start..end];
                 match store.get(var_name) {
