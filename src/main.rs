@@ -146,6 +146,40 @@ while i < word.len() {
     let ch = word[i..].chars().next().unwrap();
     if ch == '$' {
         let start = i + ch.len_utf8();
+
+        let mut end = start;
+
+        match word[start..].chars().next() {
+            Some(first) => {
+
+                if 
+                    first.is_ascii_alphabetic() || first == '_' {
+
+                end += first.len_utf8();
+
+                }
+                
+                while c.is_ascii_alphanumeric() || c == '_' {
+                    end = idx + c.len_utf8()
+                }
+
+                let var_name = &word[start..end];
+
+                match store.get(var_name) {
+                    Some(val) => {
+                        out.push_str(val);
+                    }
+
+                    None => {
+
+                    }
+
+                    i = end;
+                }
+
+
+            }
+        }
     } else {
         out.push(ch);
 
