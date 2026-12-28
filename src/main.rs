@@ -1361,11 +1361,11 @@ had_error = true;
             }
         }
 
-        let expanded_args: Vec<String>  = Vec::new();
+        let expanded_args: Vec<String> = args.iter().map(|word| word_level(word, &store)).collect();
 
 
-        let command = args[0].as_str();
-        let args = &args[1..];
+        let command = expanded_args[0].as_str();
+        let args = &expanded_args[1..];
 
         match command {
             "exit" => {
