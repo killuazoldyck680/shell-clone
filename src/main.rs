@@ -165,11 +165,14 @@ while i < word.len() {
                         i = close_idx + 1;
                     }
                 }
+
+                None => {
+
+                }
             }
 
-         }          
-
-        match word[start..].chars().next() {
+         } else {
+             match word[start..].chars().next() {
             Some(first) => {
 
                 if 
@@ -232,6 +235,9 @@ while i < word.len() {
                 i = start;
             }
         }
+         }        
+
+        
     } else {
         out.push(ch);
 
