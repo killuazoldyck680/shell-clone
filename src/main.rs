@@ -149,6 +149,9 @@ while i < word.len() {
 
         let mut end = start;
 
+        if start.starts_with('{') {
+                    
+
         match word[start..].chars().next() {
             Some(first) => {
 
@@ -190,9 +193,7 @@ while i < word.len() {
 
 
 
-                } else if start.starts_with('{') {
-                    let name_start = start + 1;
-                } 
+                }  
                 
                 
                 else {
@@ -224,6 +225,7 @@ while i < word.len() {
 
     out 
 
+}
 }
 
 fn main() {
