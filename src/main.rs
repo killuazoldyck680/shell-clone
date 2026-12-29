@@ -160,7 +160,21 @@ while i < word.len() {
                     let candidate = &word[name_start..close_idx];
 
                     if is_valid_ident(candidate) {
-                        store.get(candidate)
+                       match store.get(candidate) {
+
+                        Some(out) => {
+                            out.push_str(val);
+
+                        i = close_idx + 1;
+                        }
+
+                        None => {}
+                        
+                       }
+
+                        
+                    } else {
+                        out.push("${");
 
                         i = close_idx + 1;
                     }
