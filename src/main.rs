@@ -151,6 +151,11 @@ while i < word.len() {
 
         
          if word[start..].starts_with('{') {
+            let name_start = start + 1;
+
+            match word[name_start..].find('}') {
+                
+            }
 
          }          
 
