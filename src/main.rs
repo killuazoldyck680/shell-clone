@@ -190,7 +190,12 @@ while i < word.len() {
 
 
 
-                } else {
+                } else if start.starts_with('{') {
+                    let name_start = start + 1;
+                } 
+                
+                
+                else {
                     out.push('$');
                     i=start;
                 }
