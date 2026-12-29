@@ -170,6 +170,12 @@ while i < word.len() {
                         break;
                     }
 
+                    name_start = start + 1;
+
+                    word[name_start..].find('}')
+
+                    let candidate = &word[name_start..close_idx]
+
 
 
                 }
