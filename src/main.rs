@@ -154,7 +154,9 @@ while i < word.len() {
             let name_start = start + 1;
 
             match word[name_start..].find('}') {
-                
+                Some(rel_close) => {
+                    let close_idx = name_start + rel_close;
+                }
             }
 
          }          
