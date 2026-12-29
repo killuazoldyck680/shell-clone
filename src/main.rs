@@ -149,8 +149,10 @@ while i < word.len() {
 
         let mut end = start;
 
-        if start.starts_with('{') {
-                    
+        
+         if word[start..].starts_with('{') {
+
+         }          
 
         match word[start..].chars().next() {
             Some(first) => {
@@ -170,11 +172,7 @@ while i < word.len() {
                         break;
                     }
 
-                    name_start = start + 1;
-
-                    word[name_start..].find('}')
-
-                    let candidate = &word[name_start..close_idx]
+                    
 
 
 
@@ -231,7 +229,7 @@ while i < word.len() {
 
     out 
 
-}
+
 }
 
 fn main() {
