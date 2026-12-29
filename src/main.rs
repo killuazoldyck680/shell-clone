@@ -158,6 +158,12 @@ while i < word.len() {
                     let close_idx = name_start + rel_close;
 
                     let candidate = &word[name_start..close_idx];
+
+                    if is_valid_ident(candidate) {
+                        store.get(candidate)
+
+                        i = close_idx + 1;
+                    }
                 }
             }
 
