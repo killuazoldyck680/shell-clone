@@ -162,25 +162,27 @@ while i < word.len() {
                     if is_valid_ident(candidate) {
                        match store.get(candidate) {
 
-                        Some(out) => {
+                        Some(val) => {
                             out.push_str(val);
 
-                        i = close_idx + 1;
+                        
                         }
 
                         None => {}
                         
                        }
 
-                        
+                       i = close_idx + 1; 
                     } else {
-                        out.push("${");
+                        out.push_str("${");
 
                         i = close_idx + 1;
                     }
                 }
 
                 None => {
+                    out.push_str("${");
+                    i = name_start;
 
                 }
             }
